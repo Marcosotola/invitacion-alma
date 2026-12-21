@@ -148,8 +148,8 @@ function Panel({ user }: { user: User }) {
       <ul className="mt-4 space-y-2">
         {list.map((g) => (
           <li key={g.id} className="paper p-3 shadow-sm">
-            <div className="flex items-start justify-between gap-2">
-              <div>
+            <div>
+              <div className="break-words">
                 <p className="text-lg">
                   {g.name}{" "}
                   <span className="ml-1 border border-ink/30 px-1 align-middle text-[10px]">{(g.lang ?? "es").toUpperCase()}</span>
@@ -163,14 +163,14 @@ function Panel({ user }: { user: User }) {
                 {g.message && <p className="mt-1 text-sm italic">“{g.message}”</p>}
                 {g.notes && <p className="mt-1 text-xs text-ink/75">Nota: {g.notes}</p>}
               </div>
-              <div className="flex shrink-0 flex-wrap justify-end gap-1 text-xs">
-                <button onClick={() => preview(g)} className="border px-2 py-1">Vista previa</button>
-                <button onClick={() => copy(g)} className="border px-2 py-1">Copiar link</button>
-                <button onClick={() => whatsapp(g)} className="border px-2 py-1">WhatsApp</button>
-                <button onClick={() => setEditing(g)} className="border px-2 py-1">Editar</button>
+              <div className="mt-3 grid grid-cols-6 gap-2 text-sm sm:flex sm:justify-end">
+                <button onClick={() => preview(g)} className="col-span-2 border px-1 py-2 sm:px-3">Vista previa</button>
+                <button onClick={() => copy(g)} className="col-span-2 border px-1 py-2 sm:px-3">Copiar link</button>
+                <button onClick={() => whatsapp(g)} className="col-span-2 border px-1 py-2 sm:px-3">WhatsApp</button>
+                <button onClick={() => setEditing(g)} className="col-span-3 border px-1 py-2 sm:px-3">Editar</button>
                 <button
                   onClick={() => confirm(`¿Eliminar a ${g.name}?`) && removeGuest(g.id)}
-                  className="border border-red-300 px-2 py-1 text-red-700"
+                  className="col-span-3 border border-red-300 px-1 py-2 text-red-700 sm:px-3"
                 >
                   Borrar
                 </button>
