@@ -164,7 +164,7 @@ function Panel({ user }: { user: User }) {
 
 function GuestForm({ guest, onDone }: { guest: Guest | null; onDone: () => void }) {
   const [name, setName] = useState(guest?.name ?? "");
-  const [seats, setSeats] = useState(guest?.seats ?? 2);
+  const [seats, setSeats] = useState(Math.max(1, guest?.seats ?? 2));
   const [phone, setPhone] = useState(guest?.phone ?? "");
   const [notes, setNotes] = useState(guest?.notes ?? "");
   const [saving, setSaving] = useState(false);
@@ -184,9 +184,14 @@ function GuestForm({ guest, onDone }: { guest: Guest | null; onDone: () => void 
   return (
     <form onSubmit={save} className="paper mt-6 space-y-2 p-4 shadow-sm">
       <p className="caps text-xs text-ink/85">{guest ? "Editar invitado" : "Nuevo invitado"}</p>
-      <div className="grid gap-2 sm:grid-cols-[1fr_90px]">
-        <input placeholder='Nombre (ej. "Familia Pérez")' value={name} onChange={(e) => setName(e.target.value)} className="border border-ink/30 bg-transparent p-2" required />
-        <input type="number" min={1} max={20} value={seats} onChange={(e) => setSeats(Number(e.target.value))} className="border border-ink/30 bg-transparent p-2" title="Lugares" />
+      <input placeholder='Nombre (ej. "Familia Pérez")' value={name} onChange={(e) => setName(e.target.value)} className="w-full border border-ink/30 bg-transparent p-2" required />
+      <div className="flex items-center justify-between gap-3 border border-ink/30 p-2">
+        <span>Cantidad de personas</span>
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={() => setSeats((n) => Math.max(1, n - 1))} className="h-9 w-9 border border-ink/30 text-xl leading-none" aria-label="Menos">−</button>
+          <span className="w-6 text-center text-xl tabular-nums">{seats}</span>
+          <button type="button" onClick={() => setSeats((n) => Math.min(20, n + 1))} className="h-9 w-9 border border-ink/30 text-xl leading-none" aria-label="Más">+</button>
+        </div>
       </div>
       <input placeholder="WhatsApp con código de país (ej. 5493511234567)" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full border border-ink/30 bg-transparent p-2" />
       <input placeholder="Nota interna (opcional)" value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full border border-ink/30 bg-transparent p-2" />

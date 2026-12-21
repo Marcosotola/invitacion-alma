@@ -15,6 +15,8 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: "Cormorant Garamond", Georgia, serif;
+  /* números "normales" (Cormorant usa por defecto 0 que parece una O) */
+  font-variant-numeric: lining-nums;
 }
 
 .paper {
