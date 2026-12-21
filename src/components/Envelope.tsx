@@ -21,7 +21,7 @@ export default function Envelope({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-paper px-6">
+    <div className="fixed inset-0 z-50 flex touch-none items-center justify-center overscroll-none bg-paper px-6">
       <div
         className={`relative w-full max-w-sm transition-all duration-700 ${
           opening ? "scale-95 opacity-0 delay-500" : ""
