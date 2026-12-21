@@ -35,7 +35,7 @@ const es = {
   and: "y",
   inviteYou: "te invitan a celebrar su boda",
   // Fecha
-  saveTheDate: "Save the date",
+  saveTheDate: "Reservá la fecha",
   dateText: "Viernes 9 de julio de 2027",
   timeText: "16:00 hs",
   countdown: { days: "días", hours: "horas", min: "min", sec: "seg" },
