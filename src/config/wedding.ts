@@ -25,4 +25,5 @@ export const wedding = {
   quote: "",
   // Archivo de música en public/audio/. Si no existe, el botón no aparece.
   music: "/audio/musica.mp3",
+  musicCredit: "Música: “Forever Yours” · Stock Music Links (CC BY 4.0)",
 };

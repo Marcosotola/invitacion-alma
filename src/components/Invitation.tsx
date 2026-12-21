@@ -151,6 +151,7 @@ export default function Invitation({ guest }: { guest?: Guest | null }) {
 
       <footer className="relative px-6 pb-10 pt-6 text-center">
         <p className="font-script text-4xl">{w.shortNames}</p>
+        {w.musicCredit && <p className="mt-6 text-[11px] text-ink/75">{w.musicCredit}</p>}
         {/* acceso discreto al panel */}
         <Link href="/admin" aria-label="Panel" className="absolute bottom-3 right-3 opacity-20 hover:opacity-60">
           <Blossom className="h-4 w-4" />
