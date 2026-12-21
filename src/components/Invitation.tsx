@@ -78,17 +78,17 @@ export default function Invitation({ guest, lang, preview = false }: { guest?: G
           className="h-[78dvh] w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ivory/90 via-ivory/40 to-ivory" />
-        <div className="absolute inset-x-0 top-14 px-6 text-center">
-          <p className="caps text-sm">{t.together}</p>
-          <h1 className="caps mt-5 text-4xl font-normal leading-tight">{w.bride}</h1>
+        <div className="hero-text absolute inset-x-0 top-14 px-6 text-center">
+          <p className="caps text-base font-semibold">{t.together}</p>
+          <h1 className="caps mt-5 text-4xl font-semibold leading-tight">{w.bride}</h1>
           <p className="font-script my-1 text-4xl">{t.and}</p>
-          <h1 className="caps text-4xl font-normal leading-tight">{w.groom}</h1>
-          <p className="caps mt-6 text-sm">{t.inviteYou}</p>
+          <h1 className="caps text-4xl font-semibold leading-tight">{w.groom}</h1>
+          <p className="caps mt-6 text-base font-semibold">{t.inviteYou}</p>
         </div>
       </header>
 
       <Section>
-        <p className="caps text-sm text-ink/90">{t.saveTheDate}</p>
+        <p className="caps text-sm font-semibold">{t.saveTheDate}</p>
         <p className="mt-2 text-2xl">{t.dateText}</p>
         <p className="text-lg">{t.timeText}</p>
         <div className="mt-8">
