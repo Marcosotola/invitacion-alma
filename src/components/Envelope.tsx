@@ -6,10 +6,12 @@ import { useState } from "react";
 export default function Envelope({
   guestName,
   seats,
+  onStart,
   onOpen,
 }: {
   guestName?: string;
   seats?: number;
+  onStart?: () => void; // se llama en el mismo toque (para poder arrancar la música)
   onOpen: () => void;
 }) {
   const [opening, setOpening] = useState(false);
@@ -17,6 +19,7 @@ export default function Envelope({
   const open = () => {
     if (opening) return;
     setOpening(true);
+    onStart?.();
     setTimeout(onOpen, 1100);
   };
 
@@ -51,10 +54,10 @@ export default function Envelope({
 
         {/* tarjeta */}
         <div className="paper relative -mt-10 mx-4 rounded-sm px-6 py-8 text-center shadow-lg">
-          <p className="font-script text-2xl text-ink/70">Invitación reservada</p>
+          <p className="font-script text-2xl text-ink/90">Invitación reservada</p>
           {guestName && <p className="mt-3 text-2xl">{guestName}</p>}
           {seats ? (
-            <p className="mt-1 text-lg text-ink/70">
+            <p className="mt-1 text-lg text-ink/90">
               {seats} {seats === 1 ? "persona" : "personas"}
             </p>
           ) : null}

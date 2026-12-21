@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { wedding } from "@/config/wedding";
 import { Guest } from "@/lib/guests";
 import Envelope from "./Envelope";
 import Invitation from "./Invitation";
+import MusicPlayer, { MusicHandle } from "./MusicPlayer";
 
 export default function InvitationGate({ guest }: { guest?: Guest | null }) {
   const [open, setOpen] = useState(false);
+  const music = useRef<MusicHandle>(null);
 
   // Con el sobre cerrado no se puede scrollear la tarjeta de atrás.
   useEffect(() => {
@@ -28,8 +31,9 @@ export default function InvitationGate({ guest }: { guest?: Guest | null }) {
 
   return (
     <>
+      <MusicPlayer ref={music} src={wedding.music} visible={open} />
       <Invitation guest={guest} />
-      {!open && <Envelope guestName={guest?.name} seats={guest?.seats} onOpen={handleOpen} />}
+      {!open && <Envelope guestName={guest?.name} seats={guest?.seats} onStart={() => music.current?.play()} onOpen={handleOpen} />}
     </>
   );
 }

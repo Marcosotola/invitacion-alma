@@ -23,4 +23,6 @@ export const wedding = {
     text: "El mejor regalo es compartir este día con ustedes. Si desean hacernos un obsequio, habrá una lluvia de sobres que recibiremos con mucho cariño.",
   },
   quote: "",
+  // Archivo de música en public/audio/. Si no existe, el botón no aparece.
+  music: "/audio/musica.mp3",
 };

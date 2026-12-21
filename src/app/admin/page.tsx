@@ -36,7 +36,7 @@ function Login() {
     <Center>
       <form onSubmit={submit} className="paper w-full max-w-xs space-y-3 p-6 shadow">
         <h1 className="font-script text-center text-4xl">{wedding.shortNames}</h1>
-        <p className="caps text-center text-xs text-ink/60">Panel de invitados</p>
+        <p className="caps text-center text-xs text-ink/85">Panel de invitados</p>
         <input className="w-full border border-ink/30 bg-transparent p-2" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <input className="w-full border border-ink/30 bg-transparent p-2" type="password" placeholder="Contraseña" value={pass} onChange={(e) => setPass(e.target.value)} required />
         {err && <p className="text-sm text-red-700">{err}</p>}
@@ -95,7 +95,7 @@ function Panel({ user }: { user: User }) {
     <div className="mx-auto max-w-3xl p-4 pb-24">
       <header className="flex items-center justify-between py-4">
         <h1 className="font-script text-4xl">{wedding.shortNames}</h1>
-        <button onClick={() => signOut(auth)} className="text-sm underline text-ink/60">
+        <button onClick={() => signOut(auth)} className="text-sm underline text-ink/85">
           Salir ({user.email})
         </button>
       </header>
@@ -111,7 +111,7 @@ function Panel({ user }: { user: User }) {
         ].map(([l, v]) => (
           <div key={l} className="paper p-3 text-center shadow-sm">
             <div className="text-3xl tabular-nums">{v}</div>
-            <div className="caps text-[10px] text-ink/60">{l}</div>
+            <div className="caps text-[10px] text-ink/85">{l}</div>
           </div>
         ))}
       </div>
@@ -133,14 +133,14 @@ function Panel({ user }: { user: User }) {
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="text-lg">{g.name}</p>
-                <p className="text-sm text-ink/60">
+                <p className="text-sm text-ink/85">
                   {g.seats} {g.seats === 1 ? "lugar" : "lugares"} ·{" "}
                   <span className={g.rsvp === "yes" ? "text-green-700" : g.rsvp === "no" ? "text-red-700" : ""}>
                     {STATUS[g.rsvp]}{g.rsvp === "yes" ? ` (${g.attending})` : ""}
                   </span>
                 </p>
                 {g.message && <p className="mt-1 text-sm italic">“{g.message}”</p>}
-                {g.notes && <p className="mt-1 text-xs text-ink/50">Nota: {g.notes}</p>}
+                {g.notes && <p className="mt-1 text-xs text-ink/75">Nota: {g.notes}</p>}
               </div>
               <div className="flex shrink-0 flex-wrap justify-end gap-1 text-xs">
                 <button onClick={() => copy(g)} className="border px-2 py-1">Copiar link</button>
@@ -156,7 +156,7 @@ function Panel({ user }: { user: User }) {
             </div>
           </li>
         ))}
-        {!list.length && <p className="py-8 text-center text-ink/50">No hay invitados todavía.</p>}
+        {!list.length && <p className="py-8 text-center text-ink/75">No hay invitados todavía.</p>}
       </ul>
     </div>
   );
@@ -183,7 +183,7 @@ function GuestForm({ guest, onDone }: { guest: Guest | null; onDone: () => void 
 
   return (
     <form onSubmit={save} className="paper mt-6 space-y-2 p-4 shadow-sm">
-      <p className="caps text-xs text-ink/60">{guest ? "Editar invitado" : "Nuevo invitado"}</p>
+      <p className="caps text-xs text-ink/85">{guest ? "Editar invitado" : "Nuevo invitado"}</p>
       <div className="grid gap-2 sm:grid-cols-[1fr_90px]">
         <input placeholder='Nombre (ej. "Familia Pérez")' value={name} onChange={(e) => setName(e.target.value)} className="border border-ink/30 bg-transparent p-2" required />
         <input type="number" min={1} max={20} value={seats} onChange={(e) => setSeats(Number(e.target.value))} className="border border-ink/30 bg-transparent p-2" title="Lugares" />

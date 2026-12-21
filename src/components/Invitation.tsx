@@ -86,7 +86,7 @@ export default function Invitation({ guest }: { guest?: Guest | null }) {
       </header>
 
       <Section>
-        <p className="caps text-sm text-ink/70">Save the date</p>
+        <p className="caps text-sm text-ink/90">Save the date</p>
         <p className="mt-2 text-2xl">{w.dateText}</p>
         <p className="text-lg">{w.timeText}</p>
         <div className="mt-8">
@@ -103,7 +103,7 @@ export default function Invitation({ guest }: { guest?: Guest | null }) {
       <Section>
         <Title>Dónde</Title>
         <p className="caps">{w.location.name}</p>
-        {w.location.address && <p className="mt-1 text-ink/70">{w.location.address}</p>}
+        {w.location.address && <p className="mt-1 text-ink/90">{w.location.address}</p>}
         {w.location.mapsUrl && (
           <a
             href={w.location.mapsUrl}
@@ -141,11 +141,11 @@ export default function Invitation({ guest }: { guest?: Guest | null }) {
 
       <Section className="bg-dusty/15">
         <Title>Confirmá tu asistencia</Title>
-        <p className="mb-6 text-ink/70">Antes del {w.rsvpDeadlineText}</p>
+        <p className="mb-6 text-ink/90">Antes del {w.rsvpDeadlineText}</p>
         {guest ? (
           <RsvpForm guest={guest} />
         ) : (
-          <p className="text-ink/70">Usá el enlace personal que te enviamos para confirmar.</p>
+          <p className="text-ink/90">Usá el enlace personal que te enviamos para confirmar.</p>
         )}
       </Section>
 

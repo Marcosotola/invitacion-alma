@@ -28,7 +28,7 @@ export default function Countdown({ to }: { to: string }) {
       {parts.map((p) => (
         <div key={p.l} className="text-center">
           <div className="text-4xl font-light tabular-nums">{now === null ? "–" : p.v}</div>
-          <div className="caps text-xs text-ink/60">{p.l}</div>
+          <div className="caps text-xs text-ink/85">{p.l}</div>
         </div>
       ))}
     </div>

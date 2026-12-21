@@ -33,7 +33,7 @@ export default function RsvpForm({ guest }: { guest: Guest }) {
             ? `Confirmaste ${attending} ${attending === 1 ? "lugar" : "lugares"}. ¡Nos vemos!`
             : "Lamentamos que no puedas venir. Gracias por avisarnos."}
         </p>
-        <button onClick={() => setStatus("idle")} className="caps mt-4 text-xs underline text-ink/60">
+        <button onClick={() => setStatus("idle")} className="caps mt-4 text-xs underline text-ink/85">
           Cambiar respuesta
         </button>
       </div>
@@ -58,7 +58,7 @@ export default function RsvpForm({ guest }: { guest: Guest }) {
 
       {rsvp === "yes" && guest.seats > 1 && (
         <label className="block text-left">
-          <span className="caps text-xs text-ink/60">¿Cuántos asisten?</span>
+          <span className="caps text-xs text-ink/85">¿Cuántos asisten?</span>
           <select
             value={attending}
             onChange={(e) => setAttending(Number(e.target.value))}
@@ -74,7 +74,7 @@ export default function RsvpForm({ guest }: { guest: Guest }) {
       )}
 
       <label className="block text-left">
-        <span className="caps text-xs text-ink/60">Mensaje para los novios (opcional)</span>
+        <span className="caps text-xs text-ink/85">Mensaje para los novios (opcional)</span>
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
