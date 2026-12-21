@@ -1,5 +1,4 @@
 // Datos de la boda. Todo el texto de la invitación sale de acá.
-// TODO: confirmar fecha con Alma (una imagen dice viernes 9/7, la otra sábado 20/7).
 export const wedding = {
   bride: "Alma Lucero",
   groom: "Lucas Barrientos Fujikata",
@@ -20,8 +19,8 @@ export const wedding = {
   ],
   dressCode: "Formal de verano",
   gifts: {
-    text: "El mejor regalo es que nos acompañes. Si querés hacernos un obsequio:",
-    alias: "", // TODO: alias / CBU
+    title: "Lluvia de sobres",
+    text: "El mejor regalo es compartir este día con ustedes. Si desean hacernos un obsequio, habrá una lluvia de sobres que recibiremos con mucho cariño.",
   },
   quote: "",
 };

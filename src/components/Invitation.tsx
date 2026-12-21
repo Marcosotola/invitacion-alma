@@ -133,13 +133,11 @@ export default function Invitation({ guest }: { guest?: Guest | null }) {
         <p className="caps">{w.dressCode}</p>
       </Section>
 
-      {(w.gifts.alias || w.gifts.text) && (
-        <Section>
-          <Title>Regalos</Title>
-          <p className="mx-auto max-w-sm">{w.gifts.text}</p>
-          {w.gifts.alias && <p className="caps mt-3 text-sm">Alias: {w.gifts.alias}</p>}
-        </Section>
-      )}
+      <Section>
+        <Title>Regalos</Title>
+        <p className="caps text-sm">{w.gifts.title}</p>
+        <p className="mx-auto mt-2 max-w-sm">{w.gifts.text}</p>
+      </Section>
 
       <Section className="bg-dusty/15">
         <Title>Confirmá tu asistencia</Title>
