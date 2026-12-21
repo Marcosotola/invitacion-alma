@@ -110,7 +110,7 @@ function Panel({ user }: { user: User }) {
           ["No asisten", stats.declined],
         ].map(([l, v]) => (
           <div key={l} className="paper p-3 text-center shadow-sm">
-            <div className="text-3xl tabular-nums">{v}</div>
+            <div className="text-3xl tabular-nums lining-nums">{v}</div>
             <div className="caps text-[10px] text-ink/85">{l}</div>
           </div>
         ))}
@@ -189,7 +189,7 @@ function GuestForm({ guest, onDone }: { guest: Guest | null; onDone: () => void 
         <span>Cantidad de personas</span>
         <div className="flex items-center gap-3">
           <button type="button" onClick={() => setSeats((n) => Math.max(1, n - 1))} className="h-9 w-9 border border-ink/30 text-xl leading-none" aria-label="Menos">−</button>
-          <span className="w-6 text-center text-xl tabular-nums">{seats}</span>
+          <span className="w-6 text-center text-xl tabular-nums lining-nums">{seats}</span>
           <button type="button" onClick={() => setSeats((n) => Math.min(20, n + 1))} className="h-9 w-9 border border-ink/30 text-xl leading-none" aria-label="Más">+</button>
         </div>
       </div>

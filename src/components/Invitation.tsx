@@ -122,7 +122,7 @@ export default function Invitation({ guest }: { guest?: Guest | null }) {
         <ul className="mx-auto max-w-xs space-y-3">
           {w.schedule.map((s) => (
             <li key={s.label} className="flex justify-between border-b border-ink/10 pb-2">
-              <span className="tabular-nums">{s.time}</span>
+              <span className="tabular-nums lining-nums">{s.time}</span>
               <span className="caps text-sm">{s.label}</span>
             </li>
           ))}
