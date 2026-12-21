@@ -10,9 +10,9 @@ export const wedding = {
   // Fecha y hora local del evento (ISO con offset).
   date: "2027-07-09T16:00:00-06:00",
   location: {
-    name: "", // vacío = "Lugar a confirmar" / "Location to be announced"
-    address: "",
-    mapsUrl: "",
+    name: "The Vista at Cedar Hills Golf Club", // vacío = "Lugar a confirmar" / "Location to be announced"
+    address: "10640 N Clubhouse Dr, Cedar Hills, UT 84062, USA",
+    mapsUrl: "https://maps.app.goo.gl/jR6M6qkVohMd7pTF6",
   },
   schedule: [
     { time: { es: "16:00", en: "4:00 PM" }, es: "Ceremonia", en: "Ceremony" },

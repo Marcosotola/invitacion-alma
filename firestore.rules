@@ -2,10 +2,9 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // TODO: agregar el mail de Alma cuando lo tengamos.
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email in ['marcosotola@gmail.com'];
+        && request.auth.token.email in ['marcosotola@gmail.com', 'almita.lucero100@gmail.com'];
     }
 
     match /guests/{guestId} {
