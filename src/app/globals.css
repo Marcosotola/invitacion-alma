@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: #f6f1e9;
+  --color-ivory: #fbf8f2;
+  --color-ink: #1f3550;
+  --color-dusty: #9fb1c6;
+  --color-dusty-dark: #7d92ab;
+  --color-seal: #d9d2c4;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.paper {
+  background-color: var(--color-ivory);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.caps {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+/* Aparición suave al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Pétalos cayendo */
+@keyframes fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translate3d(var(--drift), 110vh, 0) rotate(540deg); opacity: 0; }
+}
+.petal {
+  position: fixed;
+  top: 0;
+  width: 12px;
+  height: 10px;
+  background: #fff;
+  border-radius: 80% 0 80% 0;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.08);
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 40;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal { display: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }

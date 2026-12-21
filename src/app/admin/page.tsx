@@ -1,0 +1,201 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { onAuthStateChanged, signInWithEmailAndPassword, signOut, User } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { Guest, addGuest, removeGuest, updateGuest, watchGuests } from "@/lib/guests";
+import { wedding } from "@/config/wedding";
+
+export default function AdminPage() {
+  const [user, setUser] = useState<User | null | undefined>(undefined);
+  useEffect(() => onAuthStateChanged(auth, setUser), []);
+
+  if (user === undefined) return <Center>Cargando…</Center>;
+  if (!user) return <Login />;
+  return <Panel user={user} />;
+}
+
+function Center({ children }: { children: React.ReactNode }) {
+  return <div className="flex min-h-dvh items-center justify-center p-6">{children}</div>;
+}
+
+function Login() {
+  const [email, setEmail] = useState("");
+  const [pass, setPass] = useState("");
+  const [err, setErr] = useState("");
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErr("");
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch {
+      setErr("Email o contraseña incorrectos");
+    }
+  };
+  return (
+    <Center>
+      <form onSubmit={submit} className="paper w-full max-w-xs space-y-3 p-6 shadow">
+        <h1 className="font-script text-center text-4xl">{wedding.shortNames}</h1>
+        <p className="caps text-center text-xs text-ink/60">Panel de invitados</p>
+        <input className="w-full border border-ink/30 bg-transparent p-2" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <input className="w-full border border-ink/30 bg-transparent p-2" type="password" placeholder="Contraseña" value={pass} onChange={(e) => setPass(e.target.value)} required />
+        {err && <p className="text-sm text-red-700">{err}</p>}
+        <button className="caps w-full bg-ink py-2 text-sm text-ivory">Entrar</button>
+      </form>
+    </Center>
+  );
+}
+
+const STATUS = { pending: "Pendiente", yes: "Confirmado", no: "No asiste" } as const;
+type Filter = "all" | keyof typeof STATUS;
+
+function Panel({ user }: { user: User }) {
+  const [guests, setGuests] = useState<Guest[]>([]);
+  const [error, setError] = useState("");
+  const [filter, setFilter] = useState<Filter>("all");
+  const [search, setSearch] = useState("");
+  const [editing, setEditing] = useState<Guest | null>(null);
+
+  useEffect(() => watchGuests(setGuests, () => setError("Sin permiso para ver invitados. ¿Está tu email en las reglas?")), []);
+
+  const stats = useMemo(() => {
+    const s = { invited: 0, confirmed: 0, declined: 0, pending: 0 };
+    for (const g of guests) {
+      s.invited += g.seats;
+      if (g.rsvp === "yes") s.confirmed += g.attending;
+      if (g.rsvp === "no") s.declined += g.seats;
+      if (g.rsvp === "pending") s.pending += g.seats;
+    }
+    return s;
+  }, [guests]);
+
+  const list = guests.filter(
+    (g) => (filter === "all" || g.rsvp === filter) && g.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const link = (g: Guest) => `${window.location.origin}/i/${g.id}`;
+  const copy = (g: Guest) => navigator.clipboard.writeText(link(g));
+  const whatsapp = (g: Guest) => {
+    const text = `¡Hola ${g.name}! Queremos invitarte a nuestra boda 💍\n${link(g)}`;
+    const phone = (g.phone ?? "").replace(/\D/g, "");
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank");
+  };
+
+  const exportCsv = () => {
+    const rows = [["Nombre", "Lugares", "Estado", "Asisten", "Teléfono", "Mensaje", "Notas"]];
+    guests.forEach((g) => rows.push([g.name, String(g.seats), STATUS[g.rsvp], String(g.attending), g.phone ?? "", g.message ?? "", g.notes ?? ""]));
+    const csv = rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(",")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
+    a.download = "invitados.csv";
+    a.click();
+  };
+
+  return (
+    <div className="mx-auto max-w-3xl p-4 pb-24">
+      <header className="flex items-center justify-between py-4">
+        <h1 className="font-script text-4xl">{wedding.shortNames}</h1>
+        <button onClick={() => signOut(auth)} className="text-sm underline text-ink/60">
+          Salir ({user.email})
+        </button>
+      </header>
+
+      {error && <p className="mb-4 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
+          ["Invitados", stats.invited],
+          ["Confirmados", stats.confirmed],
+          ["Pendientes", stats.pending],
+          ["No asisten", stats.declined],
+        ].map(([l, v]) => (
+          <div key={l} className="paper p-3 text-center shadow-sm">
+            <div className="text-3xl tabular-nums">{v}</div>
+            <div className="caps text-[10px] text-ink/60">{l}</div>
+          </div>
+        ))}
+      </div>
+
+      <GuestForm key={editing?.id ?? "new"} guest={editing} onDone={() => setEditing(null)} />
+
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        <input placeholder="Buscar…" value={search} onChange={(e) => setSearch(e.target.value)} className="flex-1 border border-ink/30 bg-transparent p-2" />
+        <select value={filter} onChange={(e) => setFilter(e.target.value as Filter)} className="border border-ink/30 bg-transparent p-2">
+          <option value="all">Todos</option>
+          {Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+        <button onClick={exportCsv} className="border border-ink/30 p-2 text-sm">Exportar CSV</button>
+      </div>
+
+      <ul className="mt-4 space-y-2">
+        {list.map((g) => (
+          <li key={g.id} className="paper p-3 shadow-sm">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="text-lg">{g.name}</p>
+                <p className="text-sm text-ink/60">
+                  {g.seats} {g.seats === 1 ? "lugar" : "lugares"} ·{" "}
+                  <span className={g.rsvp === "yes" ? "text-green-700" : g.rsvp === "no" ? "text-red-700" : ""}>
+                    {STATUS[g.rsvp]}{g.rsvp === "yes" ? ` (${g.attending})` : ""}
+                  </span>
+                </p>
+                {g.message && <p className="mt-1 text-sm italic">“{g.message}”</p>}
+                {g.notes && <p className="mt-1 text-xs text-ink/50">Nota: {g.notes}</p>}
+              </div>
+              <div className="flex shrink-0 flex-wrap justify-end gap-1 text-xs">
+                <button onClick={() => copy(g)} className="border px-2 py-1">Copiar link</button>
+                <button onClick={() => whatsapp(g)} className="border px-2 py-1">WhatsApp</button>
+                <button onClick={() => setEditing(g)} className="border px-2 py-1">Editar</button>
+                <button
+                  onClick={() => confirm(`¿Eliminar a ${g.name}?`) && removeGuest(g.id)}
+                  className="border border-red-300 px-2 py-1 text-red-700"
+                >
+                  Borrar
+                </button>
+              </div>
+            </div>
+          </li>
+        ))}
+        {!list.length && <p className="py-8 text-center text-ink/50">No hay invitados todavía.</p>}
+      </ul>
+    </div>
+  );
+}
+
+function GuestForm({ guest, onDone }: { guest: Guest | null; onDone: () => void }) {
+  const [name, setName] = useState(guest?.name ?? "");
+  const [seats, setSeats] = useState(guest?.seats ?? 2);
+  const [phone, setPhone] = useState(guest?.phone ?? "");
+  const [notes, setNotes] = useState(guest?.notes ?? "");
+  const [saving, setSaving] = useState(false);
+
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    setSaving(true);
+    const data = { name: name.trim(), seats, phone: phone.trim(), notes: notes.trim() };
+    if (guest) await updateGuest(guest.id, data);
+    else await addGuest(data);
+    setSaving(false);
+    setName(""); setSeats(2); setPhone(""); setNotes("");
+    onDone();
+  };
+
+  return (
+    <form onSubmit={save} className="paper mt-6 space-y-2 p-4 shadow-sm">
+      <p className="caps text-xs text-ink/60">{guest ? "Editar invitado" : "Nuevo invitado"}</p>
+      <div className="grid gap-2 sm:grid-cols-[1fr_90px]">
+        <input placeholder='Nombre (ej. "Familia Pérez")' value={name} onChange={(e) => setName(e.target.value)} className="border border-ink/30 bg-transparent p-2" required />
+        <input type="number" min={1} max={20} value={seats} onChange={(e) => setSeats(Number(e.target.value))} className="border border-ink/30 bg-transparent p-2" title="Lugares" />
+      </div>
+      <input placeholder="WhatsApp con código de país (ej. 5493511234567)" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full border border-ink/30 bg-transparent p-2" />
+      <input placeholder="Nota interna (opcional)" value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full border border-ink/30 bg-transparent p-2" />
+      <div className="flex gap-2">
+        <button disabled={saving} className="caps flex-1 bg-ink py-2 text-sm text-ivory disabled:opacity-50">
+          {guest ? "Guardar" : "Agregar"}
+        </button>
+        {guest && <button type="button" onClick={onDone} className="border px-4 text-sm">Cancelar</button>}
+      </div>
+    </form>
+  );
+}

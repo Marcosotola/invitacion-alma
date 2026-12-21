@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // TODO: poner el mail con el que Alma entra al panel (y el tuyo si querés).
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['alma@example.com', 'marco@example.com'];
+    }
+
+    match /guests/{guestId} {
+      // Un invitado solo puede leer SU invitación (por id); nadie puede listar sin ser admin.
+      allow get: if true;
+      allow list, create, delete: if isAdmin();
+
+      allow update: if isAdmin() || (
+        // El invitado solo puede tocar los campos de confirmación.
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['rsvp', 'attending', 'message', 'respondedAt'])
+        && request.resource.data.rsvp in ['yes', 'no']
+        && request.resource.data.attending is int
+        && request.resource.data.attending >= 0
+        && request.resource.data.attending <= resource.data.seats
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 500
+      );
+    }
+  }
+}
