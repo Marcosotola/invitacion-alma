@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Guest, submitRsvp } from "@/lib/guests";
 import type { Texts } from "@/config/wedding";
 
-export default function RsvpForm({ guest, t }: { guest: Guest; t: Texts }) {
+export default function RsvpForm({ guest, t, preview = false }: { guest: Guest; t: Texts; preview?: boolean }) {
   const [rsvp, setRsvp] = useState<"yes" | "no" | null>(
     guest.rsvp === "pending" ? null : guest.rsvp
   );
@@ -16,6 +16,10 @@ export default function RsvpForm({ guest, t }: { guest: Guest; t: Texts }) {
 
   const send = async () => {
     if (!rsvp) return;
+    if (preview) {
+      alert("Vista previa: la respuesta no se guarda.");
+      return;
+    }
     setStatus("saving");
     try {
       await submitRsvp(guest.id, rsvp, attending, message);

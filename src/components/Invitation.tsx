@@ -59,7 +59,7 @@ function Petals() {
   );
 }
 
-export default function Invitation({ guest, lang }: { guest?: Guest | null; lang: Lang }) {
+export default function Invitation({ guest, lang, preview = false }: { guest?: Guest | null; lang: Lang; preview?: boolean }) {
   const w = wedding;
   const t = texts[lang];
   return (
@@ -150,7 +150,7 @@ export default function Invitation({ guest, lang }: { guest?: Guest | null; lang
         <Title>{t.rsvpTitle}</Title>
         <p className="mb-6 text-ink/90">{t.rsvpBefore}</p>
         {guest ? (
-          <RsvpForm guest={guest} t={t} />
+          <RsvpForm guest={guest} t={t} preview={preview} />
         ) : (
           <p className="text-ink/90">{t.rsvpNoLink}</p>
         )}

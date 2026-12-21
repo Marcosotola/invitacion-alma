@@ -74,7 +74,16 @@ function Panel({ user }: { user: User }) {
   );
 
   const link = (g: Guest) => `${window.location.origin}${guestPath(g.lang ?? "es", g.id)}`;
-  const copy = (g: Guest) => navigator.clipboard.writeText(link(g));
+  const [toast, setToast] = useState("");
+  const flash = (m: string) => {
+    setToast(m);
+    setTimeout(() => setToast(""), 2000);
+  };
+  const copy = async (g: Guest) => {
+    await navigator.clipboard.writeText(link(g));
+    flash("Link copiado");
+  };
+  const preview = (g: Guest) => window.open(`${link(g)}?preview=1`, "_blank");
   const whatsapp = (g: Guest) => {
     const text = texts[g.lang ?? "es"].whatsapp(g.name, link(g));
     const phone = (g.phone ?? "").replace(/\D/g, "");
@@ -95,10 +104,15 @@ function Panel({ user }: { user: User }) {
     <div className="mx-auto max-w-3xl p-4 pb-24">
       <header className="flex items-center justify-between py-4">
         <h1 className="font-script text-4xl">{wedding.shortNames}</h1>
+        <InstallButton />
         <button onClick={() => signOut(auth)} className="text-sm underline text-ink/85">
           Salir ({user.email})
         </button>
       </header>
+
+      {toast && (
+        <div className="fixed inset-x-0 bottom-6 z-50 mx-auto w-fit bg-ink px-4 py-2 text-sm text-ivory shadow-lg">{toast}</div>
+      )}
 
       {error && <p className="mb-4 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
 
@@ -146,6 +160,7 @@ function Panel({ user }: { user: User }) {
                 {g.notes && <p className="mt-1 text-xs text-ink/75">Nota: {g.notes}</p>}
               </div>
               <div className="flex shrink-0 flex-wrap justify-end gap-1 text-xs">
+                <button onClick={() => preview(g)} className="border px-2 py-1">Vista previa</button>
                 <button onClick={() => copy(g)} className="border px-2 py-1">Copiar link</button>
                 <button onClick={() => whatsapp(g)} className="border px-2 py-1">WhatsApp</button>
                 <button onClick={() => setEditing(g)} className="border px-2 py-1">Editar</button>
@@ -221,5 +236,32 @@ function GuestForm({ guest, onDone }: { guest: Guest | null; onDone: () => void 
         {guest && <button type="button" onClick={onDone} className="border px-4 text-sm">Cancelar</button>}
       </div>
     </form>
+  );
+}
+
+// Botón "Instalar app" (Android/Chrome). En iPhone se instala con Compartir → Agregar a inicio.
+type InstallEvent = Event & { prompt: () => Promise<void> };
+function InstallButton() {
+  const [evt, setEvt] = useState<InstallEvent | null>(null);
+  useEffect(() => {
+    navigator.serviceWorker?.register("/sw.js", { scope: "/admin" }).catch(() => {});
+    const h = (e: Event) => {
+      e.preventDefault();
+      setEvt(e as InstallEvent);
+    };
+    window.addEventListener("beforeinstallprompt", h);
+    return () => window.removeEventListener("beforeinstallprompt", h);
+  }, []);
+  if (!evt) return null;
+  return (
+    <button
+      onClick={() => {
+        evt.prompt();
+        setEvt(null);
+      }}
+      className="caps border border-ink/40 px-3 py-1 text-xs"
+    >
+      Instalar app
+    </button>
   );
 }

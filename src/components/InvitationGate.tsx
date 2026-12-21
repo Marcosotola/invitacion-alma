@@ -7,7 +7,15 @@ import Envelope from "./Envelope";
 import Invitation from "./Invitation";
 import MusicPlayer, { MusicHandle } from "./MusicPlayer";
 
-export default function InvitationGate({ guest, lang = "es" }: { guest?: Guest | null; lang?: Lang }) {
+export default function InvitationGate({
+  guest,
+  lang = "es",
+  preview = false,
+}: {
+  guest?: Guest | null;
+  lang?: Lang;
+  preview?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const music = useRef<MusicHandle>(null);
 
@@ -36,7 +44,12 @@ export default function InvitationGate({ guest, lang = "es" }: { guest?: Guest |
   return (
     <>
       <MusicPlayer ref={music} src={wedding.music} visible={open} />
-      <Invitation guest={guest} lang={lang} />
+      {preview && (
+        <div className="fixed inset-x-0 top-0 z-[60] bg-ink px-4 py-2 text-center text-sm text-ivory">
+          Vista previa · así lo verá {guest?.name ?? "el invitado"}. No se guarda nada.
+        </div>
+      )}
+      <Invitation guest={guest} lang={lang} preview={preview} />
       {!open && <Envelope t={texts[lang]} guestName={guest?.name} seats={guest?.seats} onStart={() => music.current?.play()} onOpen={handleOpen} />}
     </>
   );
