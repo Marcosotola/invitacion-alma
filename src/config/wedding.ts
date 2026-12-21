@@ -46,6 +46,8 @@ const es = {
   schedule: "Itinerario",
   dressCodeTitle: "Dress code",
   dressCode: "Formal de verano",
+  kidsTitle: "Niños",
+  kidsText: "¡Los niños son bienvenidos! Nos encantará que celebren este día con nosotros.",
   giftsTitle: "Regalos",
   giftsSubtitle: "Lluvia de sobres",
   giftsText:
@@ -93,6 +95,8 @@ const en: typeof es = {
   schedule: "Schedule",
   dressCodeTitle: "Dress code",
   dressCode: "Formal summer",
+  kidsTitle: "Children",
+  kidsText: "Children are welcome! We would love for them to celebrate this day with us.",
   giftsTitle: "Gifts",
   giftsSubtitle: "Envelope shower",
   giftsText:

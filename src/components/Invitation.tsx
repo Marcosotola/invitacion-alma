@@ -136,6 +136,11 @@ export default function Invitation({ guest, lang }: { guest?: Guest | null; lang
       </Section>
 
       <Section>
+        <Title>{t.kidsTitle}</Title>
+        <p className="mx-auto max-w-sm">{t.kidsText}</p>
+      </Section>
+
+      <Section>
         <Title>{t.giftsTitle}</Title>
         <p className="caps text-sm">{t.giftsSubtitle}</p>
         <p className="mx-auto mt-2 max-w-sm">{t.giftsText}</p>
