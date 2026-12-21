@@ -43,7 +43,7 @@ function Login() {
         {err && <p className="text-sm text-red-700">{err}</p>}
         <button className="caps w-full bg-ink py-2 text-sm text-ivory">Entrar</button>
       </form>
-      <IosInstallHint />
+      <InstallHelp />
       </div>
     </Center>
   );
@@ -107,13 +107,12 @@ function Panel({ user }: { user: User }) {
     <div className="mx-auto max-w-3xl p-4 pb-24">
       <header className="flex items-center justify-between py-4">
         <h1 className="font-script text-4xl">{wedding.shortNames}</h1>
-        <InstallButton />
         <button onClick={() => signOut(auth)} className="text-sm underline text-ink/85">
           Salir ({user.email})
         </button>
       </header>
 
-      <IosInstallHint />
+      <InstallHelp />
 
       {toast && (
         <div className="fixed inset-x-0 bottom-6 z-50 mx-auto w-fit bg-ink px-4 py-2 text-sm text-ivory shadow-lg">{toast}</div>
@@ -244,99 +243,113 @@ function GuestForm({ guest, onDone }: { guest: Guest | null; onDone: () => void 
   );
 }
 
-// Botón "Instalar app" (Android/Chrome). En iPhone se instala con Compartir → Agregar a inicio.
+// Ayuda para instalar el panel como app.
+// - Android/Chrome con instalación disponible: botón "Instalar app".
+// - iPhone: pasos de Safari (Compartir → Agregar a inicio).
+// - Otros navegadores de Android (Brave, etc.): pasos desde el menú ⋮.
 type InstallEvent = Event & { prompt: () => Promise<void> };
-function InstallButton() {
-  const [evt, setEvt] = useState<InstallEvent | null>(null);
-  useEffect(() => {
-    navigator.serviceWorker?.register("/sw.js", { scope: "/admin" }).catch(() => {});
-    const h = (e: Event) => {
-      e.preventDefault();
-      setEvt(e as InstallEvent);
-    };
-    window.addEventListener("beforeinstallprompt", h);
-    return () => window.removeEventListener("beforeinstallprompt", h);
-  }, []);
-  if (!evt) return null;
+
+function Step({ n, children }: { n: number; children: React.ReactNode }) {
   return (
-    <button
-      onClick={() => {
-        evt.prompt();
-        setEvt(null);
-      }}
-      className="caps border border-ink/40 px-3 py-1 text-xs"
-    >
-      Instalar app
-    </button>
+    <li className="flex items-start gap-2">
+      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs text-ivory">{n}</span>
+      <span>{children}</span>
+    </li>
   );
 }
 
-// Instructivo para instalar la app en iPhone (Safari no muestra un botón de instalar).
-function IosInstallHint() {
-  const [show, setShow] = useState(false);
+function InstallHelp() {
+  const [mode, setMode] = useState<"none" | "ios" | "android">("none");
+  const [evt, setEvt] = useState<InstallEvent | null>(null);
+
   useEffect(() => {
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    navigator.serviceWorker?.register("/sw.js", { scope: "/admin" }).catch(() => {});
+    const ua = navigator.userAgent;
     const installed =
       window.matchMedia("(display-mode: standalone)").matches ||
       (navigator as Navigator & { standalone?: boolean }).standalone === true;
     let dismissed = false;
     try {
-      dismissed = localStorage.getItem("ios-hint-dismissed") === "1";
+      dismissed = localStorage.getItem("install-hint-dismissed") === "1";
     } catch {}
-    const t = setTimeout(() => setShow(ios && !installed && !dismissed), 0);
-    return () => clearTimeout(t);
+    const m = installed || dismissed ? "none" : /iphone|ipad|ipod/i.test(ua) ? "ios" : /android/i.test(ua) ? "android" : "none";
+    const t = setTimeout(() => setMode(m), 0);
+
+    const h = (e: Event) => {
+      e.preventDefault();
+      setEvt(e as InstallEvent);
+    };
+    window.addEventListener("beforeinstallprompt", h);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("beforeinstallprompt", h);
+    };
   }, []);
 
-  if (!show) return null;
+  if (mode === "none") return null;
   const close = () => {
     try {
-      localStorage.setItem("ios-hint-dismissed", "1");
+      localStorage.setItem("install-hint-dismissed", "1");
     } catch {}
-    setShow(false);
+    setMode("none");
   };
 
   return (
-    <div className="paper relative mt-4 border border-dusty p-4 text-left shadow-sm">
+    <div className="paper relative mt-4 border border-dusty p-4 text-left text-[15px] shadow-sm">
       <button onClick={close} aria-label="Cerrar" className="absolute right-2 top-1 text-xl text-ink/75">
         ×
       </button>
-      <p className="caps mb-3 text-xs">Instalá la app en tu iPhone</p>
-      <ol className="space-y-3 text-[15px]">
-        <li className="flex items-start gap-2">
-          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs text-ivory">1</span>
-          <span>
+      <p className="caps mb-3 text-xs">Instalá la app en tu celular</p>
+
+      {mode === "android" && evt ? (
+        <button
+          onClick={() => {
+            evt.prompt();
+            setEvt(null);
+          }}
+          className="caps w-full bg-ink py-3 text-sm text-ivory"
+        >
+          Instalar app
+        </button>
+      ) : mode === "android" ? (
+        <ol className="space-y-3">
+          <Step n={1}>
+            Tocá el menú <b>⋮</b> del navegador (arriba o abajo a la derecha).
+          </Step>
+          <Step n={2}>
+            Elegí <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.
+          </Step>
+          <Step n={3}>
+            Confirmá. Te queda el ícono <b>Invitados A&amp;L</b> en el celular.
+          </Step>
+        </ol>
+      ) : (
+        <ol className="space-y-3">
+          <Step n={1}>
             Abrí esta página en <b>Safari</b> (no desde WhatsApp ni Chrome).
-          </span>
-        </li>
-        <li className="flex items-start gap-2">
-          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs text-ivory">2</span>
-          <span>
+          </Step>
+          <Step n={2}>
             Tocá el botón <b>Compartir</b>{" "}
             <svg viewBox="0 0 24 24" className="inline h-5 w-5 -translate-y-0.5 text-[#0a84ff]" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M12 15V3M8 7l4-4 4 4" />
               <path d="M7 10H5v11h14V10h-2" />
             </svg>{" "}
             (abajo en el centro, o arriba a la derecha según el modelo). Si no lo ves, tocá los <b>tres puntitos ⋯</b>.
-          </span>
-        </li>
-        <li className="flex items-start gap-2">
-          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs text-ivory">3</span>
-          <span>
+          </Step>
+          <Step n={3}>
             Bajá y elegí <b>Agregar a inicio</b>{" "}
             <svg viewBox="0 0 24 24" className="inline h-5 w-5 -translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="1.8">
               <rect x="4" y="4" width="16" height="16" rx="3" />
               <path d="M12 8v8M8 12h8" />
             </svg>
             .
-          </span>
-        </li>
-        <li className="flex items-start gap-2">
-          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs text-ivory">4</span>
-          <span>
+          </Step>
+          <Step n={4}>
             Tocá <b>Agregar</b>. Te queda el ícono <b>Invitados A&amp;L</b> en la pantalla de inicio.
-          </span>
-        </li>
-      </ol>
+          </Step>
+        </ol>
+      )}
+
       <button onClick={close} className="mt-4 w-full border border-ink/30 py-2 text-sm">
         Ya la instalé
       </button>
