@@ -34,6 +34,7 @@ function Login() {
   };
   return (
     <Center>
+      <div className="w-full max-w-xs">
       <form onSubmit={submit} className="paper w-full max-w-xs space-y-3 p-6 shadow">
         <h1 className="font-script text-center text-4xl">{wedding.shortNames}</h1>
         <p className="caps text-center text-xs text-ink/85">Panel de invitados</p>
@@ -42,6 +43,8 @@ function Login() {
         {err && <p className="text-sm text-red-700">{err}</p>}
         <button className="caps w-full bg-ink py-2 text-sm text-ivory">Entrar</button>
       </form>
+      <IosInstallHint />
+      </div>
     </Center>
   );
 }
@@ -109,6 +112,8 @@ function Panel({ user }: { user: User }) {
           Salir ({user.email})
         </button>
       </header>
+
+      <IosInstallHint />
 
       {toast && (
         <div className="fixed inset-x-0 bottom-6 z-50 mx-auto w-fit bg-ink px-4 py-2 text-sm text-ivory shadow-lg">{toast}</div>
@@ -263,5 +268,78 @@ function InstallButton() {
     >
       Instalar app
     </button>
+  );
+}
+
+// Instructivo para instalar la app en iPhone (Safari no muestra un botón de instalar).
+function IosInstallHint() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const installed =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    let dismissed = false;
+    try {
+      dismissed = localStorage.getItem("ios-hint-dismissed") === "1";
+    } catch {}
+    const t = setTimeout(() => setShow(ios && !installed && !dismissed), 0);
+    return () => clearTimeout(t);
+  }, []);
+
+  if (!show) return null;
+  const close = () => {
+    try {
+      localStorage.setItem("ios-hint-dismissed", "1");
+    } catch {}
+    setShow(false);
+  };
+
+  return (
+    <div className="paper relative mt-4 border border-dusty p-4 text-left shadow-sm">
+      <button onClick={close} aria-label="Cerrar" className="absolute right-2 top-1 text-xl text-ink/75">
+        ×
+      </button>
+      <p className="caps mb-3 text-xs">Instalá la app en tu iPhone</p>
+      <ol className="space-y-3 text-[15px]">
+        <li className="flex items-start gap-2">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs text-ivory">1</span>
+          <span>
+            Abrí esta página en <b>Safari</b> (no desde WhatsApp ni Chrome).
+          </span>
+        </li>
+        <li className="flex items-start gap-2">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs text-ivory">2</span>
+          <span>
+            Tocá el botón <b>Compartir</b>{" "}
+            <svg viewBox="0 0 24 24" className="inline h-5 w-5 -translate-y-0.5 text-[#0a84ff]" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M12 15V3M8 7l4-4 4 4" />
+              <path d="M7 10H5v11h14V10h-2" />
+            </svg>{" "}
+            (abajo en el centro, o arriba a la derecha según el modelo). Si no lo ves, tocá los <b>tres puntitos ⋯</b>.
+          </span>
+        </li>
+        <li className="flex items-start gap-2">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs text-ivory">3</span>
+          <span>
+            Bajá y elegí <b>Agregar a inicio</b>{" "}
+            <svg viewBox="0 0 24 24" className="inline h-5 w-5 -translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <rect x="4" y="4" width="16" height="16" rx="3" />
+              <path d="M12 8v8M8 12h8" />
+            </svg>
+            .
+          </span>
+        </li>
+        <li className="flex items-start gap-2">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs text-ivory">4</span>
+          <span>
+            Tocá <b>Agregar</b>. Te queda el ícono <b>Invitados A&amp;L</b> en la pantalla de inicio.
+          </span>
+        </li>
+      </ol>
+      <button onClick={close} className="mt-4 w-full border border-ink/30 py-2 text-sm">
+        Ya la instalé
+      </button>
+    </div>
   );
 }
