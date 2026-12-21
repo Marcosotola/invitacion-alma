@@ -160,12 +160,6 @@ export default function Invitation({ guest, lang }: { guest?: Guest | null; lang
       </footer>
     </main>
 
-    {/* Pie de página fuera de la tarjeta */}
-    {w.musicCredit && (
-      <div className="mx-auto max-w-xl px-6 pb-10 pt-[60vh] text-center">
-        <p className="text-[9px] text-ink/20">{t.music}: {w.musicCredit}</p>
-      </div>
-    )}
     </>
   );
 }

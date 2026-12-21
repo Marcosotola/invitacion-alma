@@ -20,7 +20,6 @@ export const wedding = {
   ],
   // Archivo de música en public/audio/. Si no existe, el botón no aparece.
   music: "/audio/musica.mp3",
-  musicCredit: "“Forever Yours” · Stock Music Links (CC BY 4.0)",
 };
 
 const es = {
@@ -69,7 +68,6 @@ const es = {
   declined: "Lamentamos que no puedas venir. Gracias por avisarnos.",
   changeAnswer: "Cambiar respuesta",
   loading: "Cargando…",
-  music: "Música",
   // WhatsApp desde el panel
   whatsapp: (name: string, link: string) =>
     `¡Hola ${name}! Queremos invitarte a nuestra boda 💍\n${link}`,
@@ -116,7 +114,6 @@ const en: typeof es = {
   declined: "We're sorry you can't make it. Thank you for letting us know.",
   changeAnswer: "Change answer",
   loading: "Loading…",
-  music: "Music",
   whatsapp: (name: string, link: string) =>
     `Hi ${name}! We would love for you to join us at our wedding 💍\n${link}`,
 };
