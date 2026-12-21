@@ -62,6 +62,7 @@ function Petals() {
 export default function Invitation({ guest }: { guest?: Guest | null }) {
   const w = wedding;
   return (
+    <>
     <main className="paper mx-auto min-h-dvh max-w-xl overflow-hidden shadow-sm">
       <Petals />
 
@@ -151,12 +152,20 @@ export default function Invitation({ guest }: { guest?: Guest | null }) {
 
       <footer className="relative px-6 pb-10 pt-6 text-center">
         <p className="font-script text-4xl">{w.shortNames}</p>
-        {w.musicCredit && <p className="mt-6 text-[11px] text-ink/75">{w.musicCredit}</p>}
         {/* acceso discreto al panel */}
         <Link href="/admin" aria-label="Panel" className="absolute bottom-3 right-3 opacity-20 hover:opacity-60">
           <Blossom className="h-4 w-4" />
         </Link>
       </footer>
     </main>
+
+    {/* Pie de página fuera de la tarjeta */}
+    {w.musicCredit && (
+      <div className="mx-auto max-w-xl px-6 pb-24 pt-10 text-center">
+        <div className="mx-auto mb-4 h-px w-16 bg-ink/20" />
+        <p className="text-xs text-ink/75">{w.musicCredit}</p>
+      </div>
+    )}
+    </>
   );
 }
