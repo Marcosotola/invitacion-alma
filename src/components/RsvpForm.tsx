@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { Guest, submitRsvp } from "@/lib/guests";
+import type { Texts } from "@/config/wedding";
 
-export default function RsvpForm({ guest }: { guest: Guest }) {
+export default function RsvpForm({ guest, t }: { guest: Guest; t: Texts }) {
   const [rsvp, setRsvp] = useState<"yes" | "no" | null>(
     guest.rsvp === "pending" ? null : guest.rsvp
   );
@@ -27,14 +28,12 @@ export default function RsvpForm({ guest }: { guest: Guest }) {
   if (status === "done") {
     return (
       <div className="text-center">
-        <p className="font-script text-3xl">¡Gracias!</p>
+        <p className="font-script text-3xl">{t.thanks}</p>
         <p className="mt-2">
-          {rsvp === "yes"
-            ? `Confirmaste ${attending} ${attending === 1 ? "lugar" : "lugares"}. ¡Nos vemos!`
-            : "Lamentamos que no puedas venir. Gracias por avisarnos."}
+          {rsvp === "yes" ? t.confirmedSeats(attending) : t.declined}
         </p>
         <button onClick={() => setStatus("idle")} className="caps mt-4 text-xs underline text-ink/85">
-          Cambiar respuesta
+          {t.changeAnswer}
         </button>
       </div>
     );
@@ -51,14 +50,14 @@ export default function RsvpForm({ guest }: { guest: Guest }) {
               rsvp === v ? "bg-ink text-ivory border-ink" : "border-ink/30"
             }`}
           >
-            {v === "yes" ? "Asistiré" : "No podré"}
+            {v === "yes" ? t.yes : t.no}
           </button>
         ))}
       </div>
 
       {rsvp === "yes" && guest.seats > 1 && (
         <label className="block text-left">
-          <span className="caps text-xs text-ink/85">¿Cuántos asisten?</span>
+          <span className="caps text-xs text-ink/85">{t.howMany}</span>
           <select
             value={attending}
             onChange={(e) => setAttending(Number(e.target.value))}
@@ -66,7 +65,7 @@ export default function RsvpForm({ guest }: { guest: Guest }) {
           >
             {Array.from({ length: guest.seats }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>
-                {n} de {guest.seats}
+                {n} {t.of} {guest.seats}
               </option>
             ))}
           </select>
@@ -74,7 +73,7 @@ export default function RsvpForm({ guest }: { guest: Guest }) {
       )}
 
       <label className="block text-left">
-        <span className="caps text-xs text-ink/85">Mensaje para los novios (opcional)</span>
+        <span className="caps text-xs text-ink/85">{t.messageLabel}</span>
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -89,9 +88,9 @@ export default function RsvpForm({ guest }: { guest: Guest }) {
         disabled={!rsvp || status === "saving"}
         className="caps w-full bg-ink py-3 text-sm text-ivory disabled:opacity-40"
       >
-        {status === "saving" ? "Enviando…" : "Confirmar"}
+        {status === "saving" ? t.sending : t.confirm}
       </button>
-      {status === "error" && <p className="text-sm text-red-700">No se pudo enviar. Probá de nuevo.</p>}
+      {status === "error" && <p className="text-sm text-red-700">{t.sendError}</p>}
     </div>
   );
 }

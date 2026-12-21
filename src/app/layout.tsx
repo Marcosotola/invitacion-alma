@@ -5,14 +5,14 @@ import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/great-vibes/400.css";
 import "./globals.css";
-import { wedding } from "@/config/wedding";
+import { texts, wedding } from "@/config/wedding";
 
 export const metadata: Metadata = {
-  title: `${wedding.shortNames} · Nuestra boda`,
-  description: `${wedding.dateText}. Te esperamos.`,
+  title: `${wedding.shortNames} · ${texts.es.htmlTitle}`,
+  description: texts.es.ogDescription,
   openGraph: {
-    title: `${wedding.shortNames} · Nuestra boda`,
-    description: `${wedding.dateText}. Te esperamos.`,
+    title: `${wedding.shortNames} · ${texts.es.htmlTitle}`,
+    description: texts.es.ogDescription,
     images: ["/img/invitacion.jpg"],
   },
   robots: { index: false, follow: false },

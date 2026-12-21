@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import InvitationGate from "@/components/InvitationGate";
 import { Guest, getGuest } from "@/lib/guests";
+import { Lang, texts } from "@/config/wedding";
 
-export default function GuestInvitation({ id }: { id: string }) {
+export default function GuestInvitation({ id, lang }: { id: string; lang: Lang }) {
   const [guest, setGuest] = useState<Guest | null | undefined>(undefined);
 
   useEffect(() => {
@@ -12,7 +13,7 @@ export default function GuestInvitation({ id }: { id: string }) {
   }, [id]);
 
   if (guest === undefined) {
-    return <div className="flex min-h-dvh items-center justify-center font-script text-3xl">Cargando…</div>;
+    return <div className="flex min-h-dvh items-center justify-center font-script text-3xl">{texts[lang].loading}</div>;
   }
-  return <InvitationGate guest={guest} />;
+  return <InvitationGate guest={guest} lang={lang} />;
 }

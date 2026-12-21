@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut, User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { Guest, addGuest, removeGuest, updateGuest, watchGuests } from "@/lib/guests";
-import { wedding } from "@/config/wedding";
+import { Lang, guestPath, texts, wedding } from "@/config/wedding";
 
 export default function AdminPage() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
@@ -73,17 +73,17 @@ function Panel({ user }: { user: User }) {
     (g) => (filter === "all" || g.rsvp === filter) && g.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  const link = (g: Guest) => `${window.location.origin}/i/${g.id}`;
+  const link = (g: Guest) => `${window.location.origin}${guestPath(g.lang ?? "es", g.id)}`;
   const copy = (g: Guest) => navigator.clipboard.writeText(link(g));
   const whatsapp = (g: Guest) => {
-    const text = `¡Hola ${g.name}! Queremos invitarte a nuestra boda 💍\n${link(g)}`;
+    const text = texts[g.lang ?? "es"].whatsapp(g.name, link(g));
     const phone = (g.phone ?? "").replace(/\D/g, "");
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   const exportCsv = () => {
-    const rows = [["Nombre", "Lugares", "Estado", "Asisten", "Teléfono", "Mensaje", "Notas"]];
-    guests.forEach((g) => rows.push([g.name, String(g.seats), STATUS[g.rsvp], String(g.attending), g.phone ?? "", g.message ?? "", g.notes ?? ""]));
+    const rows = [["Nombre", "Idioma", "Lugares", "Estado", "Asisten", "Teléfono", "Mensaje", "Notas"]];
+    guests.forEach((g) => rows.push([g.name, (g.lang ?? "es").toUpperCase(), String(g.seats), STATUS[g.rsvp], String(g.attending), g.phone ?? "", g.message ?? "", g.notes ?? ""]));
     const csv = rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
@@ -132,7 +132,10 @@ function Panel({ user }: { user: User }) {
           <li key={g.id} className="paper p-3 shadow-sm">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-lg">{g.name}</p>
+                <p className="text-lg">
+                  {g.name}{" "}
+                  <span className="ml-1 border border-ink/30 px-1 align-middle text-[10px]">{(g.lang ?? "es").toUpperCase()}</span>
+                </p>
                 <p className="text-sm text-ink/85">
                   {g.seats} {g.seats === 1 ? "lugar" : "lugares"} ·{" "}
                   <span className={g.rsvp === "yes" ? "text-green-700" : g.rsvp === "no" ? "text-red-700" : ""}>
@@ -165,6 +168,7 @@ function Panel({ user }: { user: User }) {
 function GuestForm({ guest, onDone }: { guest: Guest | null; onDone: () => void }) {
   const [name, setName] = useState(guest?.name ?? "");
   const [seats, setSeats] = useState(Math.max(1, guest?.seats ?? 2));
+  const [lang, setLang] = useState<Lang>(guest?.lang ?? "es");
   const [phone, setPhone] = useState(guest?.phone ?? "");
   const [notes, setNotes] = useState(guest?.notes ?? "");
   const [saving, setSaving] = useState(false);
@@ -173,11 +177,11 @@ function GuestForm({ guest, onDone }: { guest: Guest | null; onDone: () => void 
     e.preventDefault();
     if (!name.trim()) return;
     setSaving(true);
-    const data = { name: name.trim(), seats, phone: phone.trim(), notes: notes.trim() };
+    const data = { name: name.trim(), seats, lang, phone: phone.trim(), notes: notes.trim() };
     if (guest) await updateGuest(guest.id, data);
     else await addGuest(data);
     setSaving(false);
-    setName(""); setSeats(2); setPhone(""); setNotes("");
+    setName(""); setSeats(2); setLang("es"); setPhone(""); setNotes("");
     onDone();
   };
 
@@ -191,6 +195,21 @@ function GuestForm({ guest, onDone }: { guest: Guest | null; onDone: () => void 
           <button type="button" onClick={() => setSeats((n) => Math.max(1, n - 1))} className="h-9 w-9 border border-ink/30 text-xl leading-none" aria-label="Menos">−</button>
           <span className="w-6 text-center text-xl tabular-nums lining-nums">{seats}</span>
           <button type="button" onClick={() => setSeats((n) => Math.min(20, n + 1))} className="h-9 w-9 border border-ink/30 text-xl leading-none" aria-label="Más">+</button>
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-3 border border-ink/30 p-2">
+        <span>Idioma de la invitación</span>
+        <div className="flex">
+          {(["es", "en"] as const).map((l) => (
+            <button
+              key={l}
+              type="button"
+              onClick={() => setLang(l)}
+              className={`h-9 w-24 border border-ink/30 text-sm ${lang === l ? "bg-ink text-ivory" : ""}`}
+            >
+              {l === "es" ? "Español" : "English"}
+            </button>
+          ))}
         </div>
       </div>
       <input placeholder="WhatsApp con código de país (ej. 5493511234567)" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full border border-ink/30 bg-transparent p-2" />

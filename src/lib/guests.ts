@@ -12,6 +12,7 @@ import {
   Timestamp,
 } from "firebase/firestore";
 import { db } from "./firebase";
+import type { Lang } from "@/config/wedding";
 
 export type Rsvp = "pending" | "yes" | "no";
 
@@ -19,6 +20,7 @@ export interface Guest {
   id: string;
   name: string; // "Familia Martínez" / "Juan y Ana"
   seats: number; // lugares reservados
+  lang?: Lang; // idioma de su invitación (por defecto "es")
   phone?: string;
   notes?: string; // nota interna, solo la ve Alma
   rsvp: Rsvp;
@@ -59,7 +61,7 @@ export function watchGuests(cb: (g: Guest[]) => void, onError?: (e: Error) => vo
   );
 }
 
-export function addGuest(data: { name: string; seats: number; phone?: string; notes?: string }) {
+export function addGuest(data: { name: string; seats: number; lang: Lang; phone?: string; notes?: string }) {
   return addDoc(col, {
     ...data,
     rsvp: "pending",

@@ -3,7 +3,7 @@ import GuestInvitation from "@/components/GuestInvitation";
 
 async function Guest({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <GuestInvitation id={id} />;
+  return <GuestInvitation id={id} lang="es" />;
 }
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {

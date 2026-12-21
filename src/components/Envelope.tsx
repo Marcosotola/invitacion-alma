@@ -1,14 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import type { Texts } from "@/config/wedding";
 
 // Sobre azul con sello de lacre. Al tocar "Abrir" se levanta la solapa y se llama onOpen.
 export default function Envelope({
   guestName,
   seats,
+  t,
   onStart,
   onOpen,
 }: {
+  t: Texts;
   guestName?: string;
   seats?: number;
   onStart?: () => void; // se llama en el mismo toque (para poder arrancar la música)
@@ -54,18 +57,18 @@ export default function Envelope({
 
         {/* tarjeta */}
         <div className="paper relative -mt-10 mx-4 rounded-sm px-6 py-8 text-center shadow-lg">
-          <p className="font-script text-2xl text-ink/90">Invitación reservada</p>
+          <p className="font-script text-2xl text-ink/90">{t.reserved}</p>
           {guestName && <p className="mt-3 text-2xl">{guestName}</p>}
           {seats ? (
             <p className="mt-1 text-lg text-ink/90">
-              {seats} {seats === 1 ? "persona" : "personas"}
+              {seats} {seats === 1 ? t.person : t.people}
             </p>
           ) : null}
           <button
             onClick={open}
             className="caps mt-6 w-full border border-ink/40 py-3 text-sm hover:bg-ink hover:text-ivory transition-colors"
           >
-            Abrir
+            {t.open}
           </button>
         </div>
       </div>

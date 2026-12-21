@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { wedding } from "@/config/wedding";
+import { Lang, texts, wedding } from "@/config/wedding";
 import { Guest } from "@/lib/guests";
 import Countdown from "./Countdown";
 import RsvpForm from "./RsvpForm";
@@ -59,8 +59,9 @@ function Petals() {
   );
 }
 
-export default function Invitation({ guest }: { guest?: Guest | null }) {
+export default function Invitation({ guest, lang }: { guest?: Guest | null; lang: Lang }) {
   const w = wedding;
+  const t = texts[lang];
   return (
     <>
     <main className="paper mx-auto min-h-dvh max-w-xl overflow-hidden shadow-sm">
@@ -78,32 +79,32 @@ export default function Invitation({ guest }: { guest?: Guest | null }) {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ivory/90 via-ivory/40 to-ivory" />
         <div className="absolute inset-x-0 top-14 px-6 text-center">
-          <p className="caps text-sm">Junto a sus familias</p>
+          <p className="caps text-sm">{t.together}</p>
           <h1 className="caps mt-5 text-4xl font-normal leading-tight">{w.bride}</h1>
-          <p className="font-script my-1 text-4xl">y</p>
+          <p className="font-script my-1 text-4xl">{t.and}</p>
           <h1 className="caps text-4xl font-normal leading-tight">{w.groom}</h1>
-          <p className="caps mt-6 text-sm">te invitan a celebrar su boda</p>
+          <p className="caps mt-6 text-sm">{t.inviteYou}</p>
         </div>
       </header>
 
       <Section>
-        <p className="caps text-sm text-ink/90">Save the date</p>
-        <p className="mt-2 text-2xl">{w.dateText}</p>
-        <p className="text-lg">{w.timeText}</p>
+        <p className="caps text-sm text-ink/90">{t.saveTheDate}</p>
+        <p className="mt-2 text-2xl">{t.dateText}</p>
+        <p className="text-lg">{t.timeText}</p>
         <div className="mt-8">
-          <Countdown to={w.date} />
+          <Countdown to={w.date} labels={t.countdown} />
         </div>
       </Section>
 
-      {w.quote && (
+      {t.quote && (
         <Section>
-          <p className="text-xl italic leading-relaxed">“{w.quote}”</p>
+          <p className="text-xl italic leading-relaxed">“{t.quote}”</p>
         </Section>
       )}
 
       <Section>
-        <Title>Dónde</Title>
-        <p className="caps">{w.location.name}</p>
+        <Title>{t.where}</Title>
+        <p className="caps">{w.location.name || t.locationTba}</p>
         {w.location.address && <p className="mt-1 text-ink/90">{w.location.address}</p>}
         {w.location.mapsUrl && (
           <a
@@ -112,41 +113,41 @@ export default function Invitation({ guest }: { guest?: Guest | null }) {
             rel="noopener noreferrer"
             className="caps mt-4 inline-block border border-ink/40 px-6 py-2 text-xs"
           >
-            Ver mapa
+            {t.viewMap}
           </a>
         )}
       </Section>
 
       <Section>
-        <Title>Itinerario</Title>
+        <Title>{t.schedule}</Title>
         <ul className="mx-auto max-w-xs space-y-3">
           {w.schedule.map((s) => (
-            <li key={s.label} className="flex justify-between border-b border-ink/10 pb-2">
-              <span className="tabular-nums lining-nums">{s.time}</span>
-              <span className="caps text-sm">{s.label}</span>
+            <li key={s.es} className="flex justify-between border-b border-ink/10 pb-2">
+              <span className="tabular-nums lining-nums">{s.time[lang]}</span>
+              <span className="caps text-sm">{s[lang]}</span>
             </li>
           ))}
         </ul>
       </Section>
 
       <Section>
-        <Title>Dress code</Title>
-        <p className="caps">{w.dressCode}</p>
+        <Title>{t.dressCodeTitle}</Title>
+        <p className="caps">{t.dressCode}</p>
       </Section>
 
       <Section>
-        <Title>Regalos</Title>
-        <p className="caps text-sm">{w.gifts.title}</p>
-        <p className="mx-auto mt-2 max-w-sm">{w.gifts.text}</p>
+        <Title>{t.giftsTitle}</Title>
+        <p className="caps text-sm">{t.giftsSubtitle}</p>
+        <p className="mx-auto mt-2 max-w-sm">{t.giftsText}</p>
       </Section>
 
       <Section className="bg-dusty/15">
-        <Title>Confirmá tu asistencia</Title>
-        <p className="mb-6 text-ink/90">Antes del {w.rsvpDeadlineText}</p>
+        <Title>{t.rsvpTitle}</Title>
+        <p className="mb-6 text-ink/90">{t.rsvpBefore}</p>
         {guest ? (
-          <RsvpForm guest={guest} />
+          <RsvpForm guest={guest} t={t} />
         ) : (
-          <p className="text-ink/90">Usá el enlace personal que te enviamos para confirmar.</p>
+          <p className="text-ink/90">{t.rsvpNoLink}</p>
         )}
       </Section>
 
@@ -162,7 +163,7 @@ export default function Invitation({ guest }: { guest?: Guest | null }) {
     {/* Pie de página fuera de la tarjeta */}
     {w.musicCredit && (
       <div className="mx-auto max-w-xl px-6 pb-10 pt-[60vh] text-center">
-        <p className="text-[9px] text-ink/20">{w.musicCredit}</p>
+        <p className="text-[9px] text-ink/20">{t.music}: {w.musicCredit}</p>
       </div>
     )}
     </>
