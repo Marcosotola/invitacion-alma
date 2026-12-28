@@ -1,19 +1,20 @@
-// Marco ovalado de encaje, dibujado en SVG. El contenido va centrado en el óvalo
-// y su letra escala con el ancho del marco (cqw), así nunca pisa el encaje.
+// Marco ovalado de encaje, dibujado en SVG.
+// - Con texto: va centrado en el óvalo y su letra escala con el ancho del marco (cqw), así nunca pisa el encaje.
+// - Con "photo": el contenido llena el óvalo.
 const W = 340;
-const H = 640;
 const r1 = (n: number) => Number(n.toFixed(1)); // redondeo: mismo resultado en servidor y navegador
 
-// n puntos equidistantes sobre una elipse centrada en el marco
-function ring(rx: number, ry: number, n: number) {
+// puntos equidistantes (cada "gap" aprox.) sobre una elipse centrada en un marco de alto h
+function ring(h: number, inset: number, gap: number) {
   const STEPS = 1440;
   const pts = Array.from({ length: STEPS + 1 }, (_, i) => {
     const a = (i / STEPS) * Math.PI * 2;
-    return [W / 2 + rx * Math.cos(a), H / 2 + ry * Math.sin(a)];
+    return [W / 2 + (W / 2 - inset) * Math.cos(a), h / 2 + (h / 2 - inset) * Math.sin(a)];
   });
   const acc = [0];
   for (let i = 1; i <= STEPS; i++)
     acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const n = Math.round(acc[STEPS] / gap);
   const out: { x: number; y: number }[] = [];
   let j = 0;
   for (let k = 0; k < n; k++) {
@@ -23,14 +24,20 @@ function ring(rx: number, ry: number, n: number) {
   return out;
 }
 
-const scallops = ring(154, 304, 60);
-const eyelets = ring(147, 297, 110);
-const flowers = ring(139, 289, 52);
-const beads = ring(132, 282, 130);
+const lace = (h: number) => ({
+  h,
+  scallops: ring(h, 16, 24.6),
+  eyelets: ring(h, 23, 13),
+  flowers: ring(h, 31, 27),
+  beads: ring(h, 38, 10.4),
+});
+const TEXT = lace(640);
+const PHOTO = lace(440);
 
-export default function Lace({ children }: { children: React.ReactNode }) {
+export default function Lace({ children, photo = false }: { children: React.ReactNode; photo?: boolean }) {
+  const { h: H, scallops, eyelets, flowers, beads } = photo ? PHOTO : TEXT;
   return (
-    <div className="relative mx-auto w-full max-w-[400px]" style={{ containerType: "inline-size", aspectRatio: `${W} / ${H}` }}>
+    <div className={`relative mx-auto w-full ${photo ? "max-w-[230px]" : "max-w-[400px]"}`} style={{ containerType: "inline-size", aspectRatio: `${W} / ${H}` }}>
       <svg viewBox={`0 0 ${W} ${H}`} aria-hidden className="absolute inset-0 h-full w-full drop-shadow-md">
         {/* puntilla exterior */}
         {scallops.map((p, i) => (
@@ -39,7 +46,7 @@ export default function Lace({ children }: { children: React.ReactNode }) {
             <circle cx={p.x} cy={p.y} r="9.5" strokeWidth="1.2" strokeDasharray="2 2" />
           </g>
         ))}
-        <ellipse cx={W / 2} cy={H / 2} rx="151" ry="301" fill="#fff" />
+        <ellipse cx={W / 2} cy={H / 2} rx="151" ry={H / 2 - 19} fill="#fff" />
         {/* calados */}
         <g className="fill-dusty">
           {eyelets.map((p, i) => (
@@ -57,11 +64,17 @@ export default function Lace({ children }: { children: React.ReactNode }) {
             <circle key={i} cx={p.x} cy={p.y} r="1.1" />
           ))}
         </g>
-        <ellipse cx={W / 2} cy={H / 2} rx="129" ry="279" className="fill-ivory" />
+        <ellipse cx={W / 2} cy={H / 2} rx="129" ry={H / 2 - 41} className="fill-ivory" />
       </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-[17%] text-center text-[4.7cqw]">
-        {children}
-      </div>
+      {photo ? (
+        <div className="absolute overflow-hidden rounded-[50%]" style={{ inset: `${(41 / H) * 100}% ${(41 / W) * 100}%` }}>
+          {children}
+        </div>
+      ) : (
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-[17%] text-center text-[4.7cqw]">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

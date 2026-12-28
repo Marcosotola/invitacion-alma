@@ -3,11 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { Lang, texts, wedding } from "@/config/wedding";
+import { Lang, photos, texts, wedding } from "@/config/wedding";
 import { Guest } from "@/lib/guests";
 import Countdown from "./Countdown";
 import DressCode from "./DressCode";
 import Lace from "./Lace";
+import Photo from "./Photo";
 import RsvpForm from "./RsvpForm";
 import { Blossom } from "./Envelope";
 
@@ -77,15 +78,22 @@ export default function Invitation({ guest, lang, preview = false }: { guest?: G
           width={1129}
           height={1393}
           priority
-          className="h-[78dvh] w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ivory/90 via-ivory/40 to-ivory" />
-        <div className="hero-text absolute inset-x-0 top-14 px-6 text-center">
+        <div className="relative px-6 pb-12 pt-14 text-center">
+          <div className="hero-text">
           <p className="caps text-base font-semibold">{t.together}</p>
           <h1 className="caps mt-5 text-4xl font-semibold leading-tight">{w.bride}</h1>
           <p className="font-script my-1 text-4xl">{t.and}</p>
           <h1 className="caps text-4xl font-semibold leading-tight">{w.groom}</h1>
           <p className="caps mt-6 text-base font-semibold">{t.inviteYou}</p>
+          </div>
+          <div className="mt-8">
+            <Lace photo>
+              <Photo src={photos.cover} label={t.photoCover} sizes="230px" />
+            </Lace>
+          </div>
         </div>
       </header>
 
@@ -110,6 +118,18 @@ export default function Invitation({ guest, lang, preview = false }: { guest?: G
           <p className="font-script text-[1.75em]">{w.shortNames}</p>
           <p aria-hidden>🤍</p>
         </Lace>
+        <div className="mt-10 flex items-start justify-center">
+          {photos.story.map((src, i) => (
+            <div
+              key={i}
+              className={`w-[46%] max-w-44 bg-white p-2 pb-9 shadow-lg ${i % 2 ? "-ml-4 mt-12 rotate-6" : "-rotate-6"}`}
+            >
+              <div className="relative aspect-[4/5]">
+                <Photo src={src} label={`${t.photo} ${i + 1}`} sizes="176px" />
+              </div>
+            </div>
+          ))}
+        </div>
       </Section>
 
       {t.quote && (
@@ -179,6 +199,20 @@ export default function Invitation({ guest, lang, preview = false }: { guest?: G
             </a>
           </div>
         )}
+      </Section>
+
+      <Section>
+        <Title>{t.galleryTitle}</Title>
+        <div className="relative aspect-[4/3] border-2 border-dusty-dark">
+          <Photo src={photos.galleryMain} label={`${t.photo} 1`} sizes="(max-width: 576px) 100vw, 576px" />
+        </div>
+        <ul className="mt-3 grid grid-cols-3 gap-3">
+          {photos.gallery.map((src, i) => (
+            <li key={i} className="relative aspect-[3/4] border-2 border-dusty-dark">
+              <Photo src={src} label={`${t.photo} ${i + 2}`} sizes="(max-width: 576px) 33vw, 180px" />
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section className="bg-dusty/15">

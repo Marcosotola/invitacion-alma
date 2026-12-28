@@ -63,9 +63,16 @@ export const dressCode = {
     { color: "linear-gradient(90deg, #1C2E50 50%, #1F4529 50%)", es: "Colores muy oscuros", en: "Very dark colors" },
     { color: "linear-gradient(135deg, #FFFFFF, #D5D2CD)", es: "Tonos que en foto se vean blancos", en: "Shades that look white in photos" },
   ],
-  // Tablero de Pinterest de Alma. Vacío = no aparece el botón.
-  pinterestUrl: "https://pin.it/3AyFF05Bw",
-  looks: 11, // fotos en public/img/looks/look-01.jpg, look-02.jpg…
+};
+
+// Fotos. Guardar el archivo en public/img/fotos/ y poner acá la ruta, por ejemplo "/img/fotos/portada.jpg".
+// Mientras esté vacío ("") se ve el espacio reservado.
+export const photos = {
+  cover: "", // portada, vertical
+  story: ["", ""], // polaroids de "Nuestra historia"
+  galleryMain: "", // galería: foto grande, horizontal
+  gallery: ["", "", "", "", "", ""], // galería: verticales
+  looks: ["", "", "", "", "", ""], // ejemplos de dress code, verticales
 };
 
 const es = {
@@ -109,9 +116,10 @@ const es = {
   colorsReserved: "Nos reservamos el dorado y el amarillo.",
   showLooks: "Mirá algunos ejemplos",
   hideLooks: "Ocultar ejemplos",
-  pinterestText: "¿Buscás más ideas? Mirá los estilos que nos gustan. Para los colores, guiate por nuestra paleta.",
-  pinterestButton: "Ver más en Pinterest",
-  looksAlt: "Ejemplos de vestidos largos y trajes en los colores sugeridos",
+  galleryTitle: "Galería",
+  photoCover: "Foto de portada",
+  photo: "Foto",
+  photoLook: "Ejemplo",
   kidsTitle: "Niños",
   kidsText: "¡Los niños son bienvenidos! Nos encantará que celebren este día con nosotros.",
   giftsTitle: "Regalos",
@@ -179,9 +187,10 @@ const en: typeof es = {
   colorsReserved: "Gold and yellow are reserved for us.",
   showLooks: "See some examples",
   hideLooks: "Hide examples",
-  pinterestText: "Looking for more ideas? Here are some styles we love. For colors, please follow our palette.",
-  pinterestButton: "See more on Pinterest",
-  looksAlt: "Examples of long dresses and suits in the suggested colors",
+  galleryTitle: "Gallery",
+  photoCover: "Cover photo",
+  photo: "Photo",
+  photoLook: "Example",
   kidsTitle: "Children",
   kidsText: "Children are welcome! We would love for them to celebrate this day with us.",
   giftsTitle: "Gifts",

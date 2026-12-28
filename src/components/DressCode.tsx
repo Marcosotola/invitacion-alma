@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
-import { dressCode, Lang, Texts } from "@/config/wedding";
+import { dressCode, Lang, photos, Texts } from "@/config/wedding";
+import Photo from "./Photo";
 
 function Outfits() {
   return (
@@ -105,33 +105,13 @@ export default function DressCode({ lang, t }: { lang: Lang; t: Texts }) {
         {open ? t.hideLooks : t.showLooks}
       </button>
       <div id="looks" hidden={!open} className="mt-6">
-        <Image src="/img/looks/grupo.jpg" alt={t.looksAlt} width={900} height={366} className="w-full" />
-        <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
-          {Array.from({ length: d.looks }, (_, i) => (
-            <li key={i}>
-              <Image
-                src={`/img/looks/look-${String(i + 1).padStart(2, "0")}.jpg`}
-                alt=""
-                width={104}
-                height={296}
-                className="w-full"
-              />
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {photos.looks.map((src, i) => (
+            <li key={i} className="relative aspect-[2/3]">
+              <Photo src={src} label={`${t.photoLook} ${i + 1}`} sizes="(max-width: 640px) 45vw, 180px" />
             </li>
           ))}
         </ul>
-        {d.pinterestUrl && (
-          <>
-            <p className="mx-auto mt-8 max-w-sm">{t.pinterestText}</p>
-            <a
-              href={d.pinterestUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="caps mt-4 inline-block border border-ink/40 px-6 py-3 text-xs"
-            >
-              {t.pinterestButton}
-            </a>
-          </>
-        )}
       </div>
     </>
   );
