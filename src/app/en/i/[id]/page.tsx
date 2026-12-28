@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import GuestInvitation from "@/components/GuestInvitation";
-import { texts, wedding } from "@/config/wedding";
+import { photos, texts, wedding } from "@/config/wedding";
 
 export const metadata: Metadata = {
   title: `${wedding.shortNames} · ${texts.en.htmlTitle}`,
   description: texts.en.ogDescription,
-  openGraph: { title: `${wedding.shortNames} · ${texts.en.htmlTitle}`, description: texts.en.ogDescription, images: ["/img/invitacion.jpg"] },
+  openGraph: { title: `${wedding.shortNames} · ${texts.en.htmlTitle}`, description: texts.en.ogDescription, images: [photos.share] },
 };
 
 async function Guest({ params }: { params: Promise<{ id: string }> }) {

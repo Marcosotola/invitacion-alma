@@ -56,6 +56,7 @@ export const dressCode = {
 // Mientras esté vacío ("") se ve el espacio reservado.
 export const photos = {
   cover: "/img/fotos/portada.jpg", // portada, vertical
+  share: { url: "/img/fotos/compartir.jpg", width: 1024, height: 1024 }, // vista previa al compartir el link (WhatsApp)
   story: ["/img/fotos/historia-1.jpg", "/img/fotos/historia-2.jpg"], // polaroids de "Nuestra historia"
   galleryMain: "", // galería: foto grande, horizontal
   gallery: ["", "", "", "", "", ""], // galería: verticales
