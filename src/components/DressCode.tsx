@@ -35,19 +35,17 @@ function Outfits() {
   );
 }
 
-function Swatch({ color, label, avoid = false }: { color: string; label: string; avoid?: boolean }) {
+function Swatch({ color, label }: { color: string; label: string }) {
   return (
     <li className="w-20">
       <span
         className="relative mx-auto block h-12 w-12 rounded-full border border-ink/15"
         style={{ background: color }}
       >
-        {avoid && (
-          <svg viewBox="0 0 48 48" aria-hidden className="absolute inset-0" stroke="#c0474a" strokeWidth="2" strokeLinecap="round">
-            <path d="M16 16 L32 32 M32 16 L16 32" stroke="#fff" strokeWidth="5" />
-            <path d="M16 16 L32 32 M32 16 L16 32" />
-          </svg>
-        )}
+        <svg viewBox="0 0 48 48" aria-hidden className="absolute inset-0" stroke="#c0474a" strokeWidth="2" strokeLinecap="round">
+          <path d="M16 16 L32 32 M32 16 L16 32" stroke="#fff" strokeWidth="5" />
+          <path d="M16 16 L32 32 M32 16 L16 32" />
+        </svg>
       </span>
       <span className="mt-2 block text-sm leading-tight">{label}</span>
     </li>
@@ -81,17 +79,10 @@ export default function DressCode({ lang, t }: { lang: Lang; t: Texts }) {
         ))}
       </div>
 
-      <h3 className="caps mt-12 text-sm font-semibold">{t.colorsYes}</h3>
-      <ul className="mt-5 flex flex-wrap justify-center gap-x-2 gap-y-5">
-        {d.colors.map((c) => (
-          <Swatch key={c.es} color={c.color} label={c[lang]} />
-        ))}
-      </ul>
-
       <h3 className="caps mt-12 text-sm font-semibold">{t.colorsNo}</h3>
       <ul className="mt-5 flex flex-wrap justify-center gap-x-2 gap-y-5">
         {d.avoid.map((c) => (
-          <Swatch key={c.es} color={c.color} label={c[lang]} avoid />
+          <Swatch key={c.es} color={c.color} label={c[lang]} />
         ))}
       </ul>
       <p className="mt-6">{t.colorsReserved}</p>
@@ -108,7 +99,7 @@ export default function DressCode({ lang, t }: { lang: Lang; t: Texts }) {
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {photos.looks.map((src, i) => (
             <li key={i} className="relative aspect-[2/3]">
-              <Photo src={src} label={`${t.photoLook} ${i + 1}`} sizes="(max-width: 640px) 45vw, 180px" />
+              <Photo src={src} alt={`${t.photoLook} ${i + 1}`} label={`${t.photoLook} ${i + 1}`} sizes="(max-width: 640px) 45vw, 180px" />
             </li>
           ))}
         </ul>

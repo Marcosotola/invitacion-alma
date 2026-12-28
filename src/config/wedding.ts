@@ -41,19 +41,6 @@ export const dressCode = {
     { es: "Mezclilla", en: "Denim" },
     { es: "Chamarras", en: "Casual jackets" },
   ],
-  colors: [
-    { color: "#C8B8E3", es: "Lavanda", en: "Lavender" },
-    { color: "#B7A4D6", es: "Lila suave", en: "Soft lilac" },
-    { color: "#D4A5B3", es: "Rosa empolvado", en: "Dusty pink" },
-    { color: "#C98AA1", es: "Rosa malva", en: "Mauve pink" },
-    { color: "#A7BFA6", es: "Verde salvia", en: "Sage green" },
-    { color: "#8FAE9B", es: "Eucalipto", en: "Eucalyptus" },
-    { color: "#8FA9C9", es: "Azul pizarra claro", en: "Light slate blue" },
-    { color: "#9FB7E3", es: "Azul periwinkle", en: "Periwinkle blue" },
-    { color: "#BFA8C9", es: "Malva", en: "Mauve" },
-    { color: "#A98FAE", es: "Amatista suave", en: "Soft amethyst" },
-    { color: "#B7C8A8", es: "Verde olivo claro", en: "Light olive green" },
-  ],
   avoid: [
     { color: "#FFFFFF", es: "Blanco", en: "White" },
     { color: "#F8E9DD", es: "Marfil", en: "Ivory" },
@@ -68,8 +55,8 @@ export const dressCode = {
 // Fotos. Guardar el archivo en public/img/fotos/ y poner acá la ruta, por ejemplo "/img/fotos/portada.jpg".
 // Mientras esté vacío ("") se ve el espacio reservado.
 export const photos = {
-  cover: "", // portada, vertical
-  story: ["", ""], // polaroids de "Nuestra historia"
+  cover: "/img/fotos/portada.jpg", // portada, vertical
+  story: ["/img/fotos/historia-1.jpg", "/img/fotos/historia-2.jpg"], // polaroids de "Nuestra historia"
   galleryMain: "", // galería: foto grande, horizontal
   gallery: ["", "", "", "", "", ""], // galería: verticales
   looks: ["", "", "", "", "", ""], // ejemplos de dress code, verticales
@@ -108,10 +95,9 @@ const es = {
   dressCodeTitle: "Dress code",
   dressCode: "Formal",
   dressIntro:
-    "Te invitamos a lucir tus mejores galas y acompañarnos con colores que armonicen con nuestra paleta de boda.",
+    "Te invitamos a lucir tus mejores galas para celebrar con nosotros.",
   dressYes: "Sí",
   dressNo: "Evitar",
-  colorsYes: "Colores permitidos",
   colorsNo: "Colores que pedimos evitar",
   colorsReserved: "Nos reservamos el dorado y el amarillo.",
   showLooks: "Mira algunos ejemplos",
@@ -179,10 +165,9 @@ const en: typeof es = {
   schedule: "Schedule",
   dressCodeTitle: "Dress code",
   dressCode: "Formal",
-  dressIntro: "We invite you to dress in your finest and join us in colors that complement our wedding palette.",
+  dressIntro: "We invite you to dress in your finest to celebrate with us.",
   dressYes: "Yes",
   dressNo: "Please avoid",
-  colorsYes: "Suggested colors",
   colorsNo: "Colors to avoid",
   colorsReserved: "Gold and yellow are reserved for us.",
   showLooks: "See some examples",

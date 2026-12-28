@@ -91,7 +91,7 @@ export default function Invitation({ guest, lang, preview = false }: { guest?: G
           </div>
           <div className="mt-8">
             <Lace photo>
-              <Photo src={photos.cover} label={t.photoCover} sizes="230px" />
+              <Photo src={photos.cover} label={t.photoCover} sizes="230px" top />
             </Lace>
           </div>
         </div>
