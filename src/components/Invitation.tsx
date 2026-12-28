@@ -6,6 +6,8 @@ import { useEffect, useRef } from "react";
 import { Lang, texts, wedding } from "@/config/wedding";
 import { Guest } from "@/lib/guests";
 import Countdown from "./Countdown";
+import DressCode from "./DressCode";
+import Lace from "./Lace";
 import RsvpForm from "./RsvpForm";
 import { Blossom } from "./Envelope";
 
@@ -28,10 +30,10 @@ function Section({ children, className = "" }: { children: React.ReactNode; clas
   );
 }
 
-function Title({ children }: { children: React.ReactNode }) {
+function Title({ children, iconClass = "text-dusty-dark" }: { children: React.ReactNode; iconClass?: string }) {
   return (
     <div className="mb-6">
-      <Blossom className="mx-auto mb-2 h-6 w-6 text-dusty-dark" />
+      <Blossom className={`mx-auto mb-2 h-6 w-6 ${iconClass}`} />
       <h2 className="font-script text-4xl">{children}</h2>
     </div>
   );
@@ -96,6 +98,20 @@ export default function Invitation({ guest, lang, preview = false }: { guest?: G
         </div>
       </Section>
 
+      <Section className="bg-dusty max-sm:px-3">
+        <Title iconClass="text-ink">{t.storyTitle}</Title>
+        <Lace>
+          <div className="space-y-[0.7em] leading-snug [&>p:first-child]:px-[10%]">
+            {t.story.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          <p className="mt-[0.7em] italic">{t.storySign}</p>
+          <p className="font-script text-[1.75em]">{w.shortNames}</p>
+          <p aria-hidden>🤍</p>
+        </Lace>
+      </Section>
+
       {t.quote && (
         <Section>
           <p className="text-xl italic leading-relaxed">“{t.quote}”</p>
@@ -132,7 +148,7 @@ export default function Invitation({ guest, lang, preview = false }: { guest?: G
 
       <Section>
         <Title>{t.dressCodeTitle}</Title>
-        <p className="caps">{t.dressCode}</p>
+        <DressCode lang={lang} t={t} />
       </Section>
 
       <Section>
@@ -144,6 +160,25 @@ export default function Invitation({ guest, lang, preview = false }: { guest?: G
         <Title>{t.giftsTitle}</Title>
         <p className="caps text-sm">{t.giftsSubtitle}</p>
         <p className="mx-auto mt-2 max-w-sm">{t.giftsText}</p>
+        {w.registryUrl && (
+          <div className="mx-auto mt-10 max-w-xs -rotate-2 rounded-sm bg-white px-6 pb-8 pt-4 shadow-lg">
+            <div aria-hidden className="mb-4 flex justify-center gap-6">
+              {[0, 1, 2].map((i) => (
+                <span key={i} className="h-4 w-4 rounded-full bg-paper shadow-inner" />
+              ))}
+            </div>
+            <h3 className="font-script text-3xl">{t.registryTitle}</h3>
+            <p className="mt-2">{t.registryText}</p>
+            <a
+              href={w.registryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="caps mt-5 inline-block bg-ink px-5 py-3 text-xs text-ivory"
+            >
+              {t.registryButton}
+            </a>
+          </div>
+        )}
       </Section>
 
       <Section className="bg-dusty/15">
