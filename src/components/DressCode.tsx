@@ -119,6 +119,19 @@ export default function DressCode({ lang, t }: { lang: Lang; t: Texts }) {
             </li>
           ))}
         </ul>
+        {d.pinterestUrl && (
+          <>
+            <p className="mx-auto mt-8 max-w-sm">{t.pinterestText}</p>
+            <a
+              href={d.pinterestUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="caps mt-4 inline-block border border-ink/40 px-6 py-3 text-xs"
+            >
+              {t.pinterestButton}
+            </a>
+          </>
+        )}
       </div>
     </>
   );
