@@ -1,6 +1,7 @@
 // Datos de la boda. Todo el texto de la invitación sale de acá, en español e inglés.
 
 export type Lang = "es" | "en";
+export type FaqIcon = "clock" | "car" | "plate" | "guests" | "camera";
 export const LANGS: Lang[] = ["es", "en"];
 
 export const wedding = {
@@ -8,14 +9,14 @@ export const wedding = {
   groom: "Lucas Barrientos Fujikata",
   shortNames: "Alma & Lucas",
   // Fecha y hora local del evento (ISO con offset).
-  date: "2027-07-09T16:00:00-06:00",
+  date: "2027-07-09T16:30:00-06:00",
   location: {
     name: "The Vista at Cedar Hills Golf Club", // vacío = "Lugar a confirmar" / "Location to be announced"
     address: "10640 N Clubhouse Dr, Cedar Hills, UT 84062, USA",
     mapsUrl: "https://maps.app.goo.gl/jR6M6qkVohMd7pTF6",
   },
   schedule: [
-    { time: { es: "16:00", en: "4:00 PM" }, es: "Ceremonia", en: "Ceremony" },
+    { time: { es: "16:30", en: "4:30 PM" }, es: "Ceremonia", en: "Ceremony" },
     { time: { es: "17:00", en: "5:00 PM" }, es: "Recepción", en: "Reception" },
   ],
   // Archivo de música en public/audio/. Si no existe, el botón no aparece.
@@ -67,7 +68,7 @@ export const photos = {
   story: ["/img/fotos/historia-1.jpg", "/img/fotos/historia-2.jpg"], // polaroids de "Nuestra historia"
   galleryMain: "", // galería: foto grande, horizontal
   gallery: ["", "", "", "", "", ""], // galería: verticales
-  looks: ["", "", "", "", "", ""], // ejemplos de dress code, verticales
+  looks: [1, 2, 3, 4, 5, 6].map((n) => `/img/fotos/look-${n}.jpg`), // ejemplos de dress code, verticales
 };
 
 const es = {
@@ -85,7 +86,7 @@ const es = {
   // Fecha
   saveTheDate: "Reserva la fecha",
   dateText: "Viernes 9 de julio de 2027",
-  timeText: "16:00 hrs",
+  timeText: "16:30 hrs",
   countdown: { days: "días", hours: "horas", min: "min", sec: "seg" },
   // Historia
   storyTitle: "Nuestra historia",
@@ -128,6 +129,35 @@ const es = {
   transferQr: "Código QR de Venmo de",
   transferButton: "Abrir Venmo",
   quote: "",
+  // Preguntas frecuentes
+  faqTitle: "Preguntas frecuentes",
+  faq: [
+    {
+      icon: "clock",
+      q: "¿Con cuánta anticipación conviene llegar?",
+      a: "Recomendamos llegar entre 15 y 20 minutos antes de la ceremonia para que puedan encontrar su lugar y acomodarse con tranquilidad. ¡Queremos comenzar puntualmente!",
+    },
+    {
+      icon: "car",
+      q: "¿Hay estacionamiento en el lugar?",
+      a: "¡Sí! Hay estacionamiento disponible justo al frente del salón para que nuestros invitados puedan estacionar cómodamente.",
+    },
+    {
+      icon: "plate",
+      q: "¿Va a haber cena y bebidas?",
+      a: "¡Por supuesto! Tendremos una cena estilo buffet para compartir una linda velada con todos nuestros invitados. También habrá bebidas durante la celebración.",
+    },
+    {
+      icon: "guests",
+      q: "¿Puedo llevar acompañante?",
+      a: "Debido a la organización y capacidad del lugar, solo podremos recibir a las personas que figuran en cada invitación. Si tienes alguna duda sobre tus acompañantes, no dudes en consultarnos.",
+    },
+    {
+      icon: "camera",
+      q: "¿Puedo tomar fotos durante la ceremonia?",
+      a: "Nos encantaría que disfruten cada momento con nosotros. Durante la ceremonia les pedimos que mantengan sus celulares guardados y permitan que nuestro fotógrafo capture esos momentos especiales. Después de la ceremonia, ¡son bienvenidos a tomar todas las fotos que quieran!",
+    },
+  ] as { icon: FaqIcon; q: string; a: string }[],
   // Confirmación
   rsvpTitle: "Confirma tu asistencia",
   rsvpBefore: "Antes del 20 de mayo de 2027",
@@ -162,7 +192,7 @@ const en: typeof es = {
   inviteYou: "invite you to celebrate their wedding",
   saveTheDate: "Save the date",
   dateText: "Friday, July 9, 2027",
-  timeText: "4:00 PM",
+  timeText: "4:30 PM",
   countdown: { days: "days", hours: "hours", min: "min", sec: "sec" },
   storyTitle: "Our story",
   story: [
@@ -202,6 +232,34 @@ const en: typeof es = {
   transferQr: "Venmo QR code for",
   transferButton: "Open Venmo",
   quote: "",
+  faqTitle: "Frequently asked questions",
+  faq: [
+    {
+      icon: "clock",
+      q: "How early should I arrive?",
+      a: "We recommend arriving 15 to 20 minutes before the ceremony so you can find your seat and settle in comfortably. We want to start right on time!",
+    },
+    {
+      icon: "car",
+      q: "Is parking available at the venue?",
+      a: "Yes! Parking is available right in front of the venue so our guests can park comfortably.",
+    },
+    {
+      icon: "plate",
+      q: "Will food and drinks be provided?",
+      a: "Of course! We will have a buffet-style dinner to share a lovely evening with all our guests. Drinks will also be served during the celebration.",
+    },
+    {
+      icon: "guests",
+      q: "Can I bring a plus-one?",
+      a: "Due to planning and venue capacity, we can only welcome the people included on each invitation. If you have any questions about your guests, please don't hesitate to ask us.",
+    },
+    {
+      icon: "camera",
+      q: "Can I take photos during the ceremony?",
+      a: "We would love for you to enjoy every moment with us. During the ceremony, we ask that you keep your phones away and let our photographer capture those special moments. After the ceremony, you are welcome to take all the photos you want!",
+    },
+  ],
   rsvpTitle: "Kindly RSVP",
   rsvpBefore: "By May 20, 2027",
   rsvpNoLink: "Please use the personal link we sent you to RSVP.",

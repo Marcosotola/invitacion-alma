@@ -7,6 +7,7 @@ import { Lang, photos, texts, wedding } from "@/config/wedding";
 import { Guest } from "@/lib/guests";
 import Countdown from "./Countdown";
 import DressCode from "./DressCode";
+import Faq from "./Faq";
 import Lace from "./Lace";
 import Photo from "./Photo";
 import RsvpForm from "./RsvpForm";
@@ -237,6 +238,11 @@ export default function Invitation({ guest, lang, preview = false }: { guest?: G
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section>
+        <Title>{t.faqTitle}</Title>
+        <Faq items={t.faq} />
       </Section>
 
       <Section className="bg-dusty/15">
