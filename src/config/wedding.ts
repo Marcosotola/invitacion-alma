@@ -22,6 +22,13 @@ export const wedding = {
   music: "/audio/musica.mp3",
   // Mesa de regalos. Vacío = no aparece el botón.
   registryUrl: "https://www.amazon.com/hz/wishlist/ls/24SYRT3HZPMBL",
+  // Transferencias por Venmo (el link es el mismo que contiene el QR). url vacío = no aparece.
+  venmo: {
+    url: "https://venmo.com/code?user_id=3167892195508224720",
+    qr: "/img/venmo-qr.png",
+    name: "Alma Lucero",
+    user: "@Alma-Lucero-6",
+  },
 };
 
 export const dressCode = {
@@ -116,6 +123,10 @@ const es = {
   registryTitle: "Mesa de regalos",
   registryText: "Si prefieren elegir algo, también les compartimos nuestra lista en Amazon.",
   registryButton: "Ver mesa de regalos",
+  transferTitle: "Transferencia",
+  transferText: "Si prefieren hacernos una transferencia, pueden escanear este código o abrir Venmo desde el celular.",
+  transferQr: "Código QR de Venmo de",
+  transferButton: "Abrir Venmo",
   quote: "",
   // Confirmación
   rsvpTitle: "Confirma tu asistencia",
@@ -186,6 +197,10 @@ const en: typeof es = {
   registryTitle: "Gift registry",
   registryText: "If you would rather choose something, we are also sharing our Amazon list.",
   registryButton: "View gift registry",
+  transferTitle: "Venmo",
+  transferText: "If you prefer to send a gift by transfer, you can scan this code or open Venmo on your phone.",
+  transferQr: "Venmo QR code for",
+  transferButton: "Open Venmo",
   quote: "",
   rsvpTitle: "Kindly RSVP",
   rsvpBefore: "By May 20, 2027",

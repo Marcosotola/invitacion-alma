@@ -199,6 +199,30 @@ export default function Invitation({ guest, lang, preview = false }: { guest?: G
             </a>
           </div>
         )}
+        {w.venmo.url && (
+          <div className="mx-auto mt-10 max-w-xs rotate-1 rounded-sm bg-white px-6 pb-8 pt-6 shadow-lg">
+            <h3 className="font-script text-3xl">{t.transferTitle}</h3>
+            <p className="mt-2">{t.transferText}</p>
+            <Image
+              src={w.venmo.qr}
+              alt={`${t.transferQr} ${w.venmo.name}`}
+              width={600}
+              height={600}
+              unoptimized
+              className="mx-auto mt-3 w-56"
+            />
+            <p className="mt-2 text-lg">{w.venmo.name}</p>
+            <p className="text-ink/90">{w.venmo.user}</p>
+            <a
+              href={w.venmo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="caps mt-5 inline-block bg-ink px-5 py-3 text-xs text-ivory"
+            >
+              {t.transferButton}
+            </a>
+          </div>
+        )}
       </Section>
 
       <Section>
