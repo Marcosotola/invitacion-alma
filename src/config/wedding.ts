@@ -37,9 +37,7 @@ export const dressCode = {
     { es: "Vestido largo", en: "Long dress" },
     { es: "Tacones", en: "Heels" },
     { es: "Zapatos formales", en: "Dress shoes" },
-    { es: "Traje sastre", en: "Suit" },
     { es: "Camisa de manga larga", en: "Long-sleeved shirt" },
-    { es: "Corbata, moño o tirantes", en: "Tie, bow tie or suspenders" },
   ],
   skip: [
     { es: "Vestido corto", en: "Short dress" },
