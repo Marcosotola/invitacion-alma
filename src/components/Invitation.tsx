@@ -228,7 +228,7 @@ export default function Invitation({ guest, lang, preview = false }: { guest?: G
 
       <Section>
         <Title>{t.galleryTitle}</Title>
-        <div className="relative aspect-[4/3] border-2 border-dusty-dark">
+        <div className="relative aspect-[3/2] border-2 border-dusty-dark">
           <Photo src={photos.galleryMain} label={`${t.photo} 1`} sizes="(max-width: 576px) 100vw, 576px" />
         </div>
         <ul className="mt-3 grid grid-cols-3 gap-3">

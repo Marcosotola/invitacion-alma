@@ -66,8 +66,8 @@ export const photos = {
   cover: "/img/fotos/portada.jpg", // portada, vertical
   share: { url: "/img/fotos/compartir.jpg", width: 1024, height: 1024 }, // vista previa al compartir el link (WhatsApp)
   story: ["/img/fotos/historia-1.jpg", "/img/fotos/historia-2.jpg"], // polaroids de "Nuestra historia"
-  galleryMain: "", // galería: foto grande, horizontal
-  gallery: ["", "", "", "", "", ""], // galería: verticales
+  galleryMain: "/img/fotos/galeria-principal.jpg", // galería: foto grande, horizontal
+  gallery: [1, 2, 3, 4, 5, 6].map((n) => `/img/fotos/galeria-${n}.jpg`), // galería: verticales
   looks: [1, 2, 3, 4, 5, 6].map((n) => `/img/fotos/look-${n}.jpg`), // ejemplos de dress code, verticales
 };
 
